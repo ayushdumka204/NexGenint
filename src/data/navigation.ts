@@ -1,26 +1,32 @@
-import {
-  academic,
-  fieldwork,
-  industries,
-  methodologies,
-  solutions,
-} from "@/data/catalog"
+import { fieldwork, industries, methodologies, solutions } from "@/data/catalog"
 import type { NavigationGroup } from "@/types/content"
 import type { ContentEntry } from "@/types/content"
 
+const dedupeNavItems = (
+  itemsList: Array<{ label: string; path: string }>,
+) => {
+  const seen = new Set<string>()
+  return itemsList.filter(({ label }) => {
+    const key = label.trim().toLowerCase()
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+}
+
 const items = (entries: Array<Pick<ContentEntry, "title" | "path">>) =>
-  entries.map(({ title: label, path }) => ({ label, path }))
+  dedupeNavItems(entries.map(({ title: label, path }) => ({ label, path })))
 
 export const navigation: NavigationGroup[] = [
   {
     label: "Solutions",
-    path: "/solutions",
+    path: "/market-research-solutions-provider",
     description: "Evidence designed around the decisions you need to make.",
     items: items(solutions),
   },
   {
     label: "Methodologies",
-    path: "/methodologies",
+    path: "/research-methodologies",
     description:
       "Research methods selected for the question, audience and evidence required.",
     items: items(methodologies),
@@ -34,15 +40,9 @@ export const navigation: NavigationGroup[] = [
   },
   {
     label: "Data & Fieldwork",
-    path: "/data-fieldwork",
+    path: "/field-data-work-services",
     description: "Reliable execution from recruitment to final dataset.",
     items: items(fieldwork),
-  },
-  {
-    label: "Academic Research",
-    path: "/academic-research",
-    description: "Professional data and execution support for academic rigour.",
-    items: items(academic),
   },
   {
     label: "Resources",
