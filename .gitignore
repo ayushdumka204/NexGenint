@@ -19,3 +19,9 @@ logs/
 # beside it.
 /.plugins/
 /.opencode-skills/
+
+# Local scratch and temporary assets
+scratch/
+scratch_*.png
+*.bak
+.tmp/
