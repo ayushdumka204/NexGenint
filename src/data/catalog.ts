@@ -18,9 +18,85 @@ const createCollection = (
     ...seed,
     kind,
     eyebrow,
-    path: `${base}/${seed.slug}`,
+    path: canonicalPath(kind, seed.slug, base),
     relationships: seed.relationships ?? {},
   }))
+
+const canonicalPath = (kind: ContentKind, slug: string, base: string) => {
+  const paths: Partial<Record<ContentKind, Record<string, string>>> = {
+    solution: {
+      "consumer-insights": "/consumer-insights-research",
+      "brand-research": "/brand-research",
+      "communication-research": "/communication-research",
+      "product-innovation": "/product-and-innovation-research",
+      "market-assessment": "/feasibility-study-and-market-assessment",
+      "customer-experience": "/customer-experience",
+      pricing: "/pricing-research",
+      b2b: "/b2b-market-research-company",
+      "retail-shopper": "/retail-shopper",
+      census: "/census-mapping-services",
+      "social-research": "/social-research",
+      "startup-market-research": "/startup-market-research",
+    },
+    methodology: {
+      quantitative: "/quantitative-research",
+      qualitative: "/qualitative-research",
+      "mixed-methods": "/mixed-methods-research",
+      "capi-f2f": "/capi-f2f",
+      cati: "/cati",
+      cawi: "/cawi",
+      fgd: "/focus-group-discussion",
+      idi: "/in-depth-interview",
+      ethnography: "/ethnography-research",
+      clt: "/central-location-test",
+      ihut: "/ihut",
+      "mystery-shopping": "/mystery-shopping",
+      secondary: "/secondary-market-research",
+    },
+    industry: {
+      fmcg: "/fmcg-market-research",
+      healthcare: "/healthcare-market-research",
+      automotive: "/automobile-market-research",
+      automobile: "/automobile-market-research",
+      bfsi: "/bfsi-market-research",
+      "retail-ecommerce": "/retail-ecommerce-market-research",
+      technology: "/technology-market-research",
+      "consumer-durables": "/consumer-durables-research",
+      education: "/industries/education-research",
+      "manufacturing-b2b": "/manufacturing-research",
+      agriculture: "/agriculture-research",
+      "real-estate": "/real-estate-research",
+      hospitality: "/hospitality-research",
+      "public-sector": "/public-sector-research",
+    },
+    fieldwork: {
+      "data-collection": "/data-collection-services",
+      recruitment: "/recruitment-services",
+      "survey-programming": "/data-fieldwork/survey-programming",
+      translation: "/translation-services",
+      transcription: "/transcription-services",
+      "data-processing": "/data-processing-services",
+    },
+    insight: {
+      "understanding-the-new-indian-consumer":
+        "/insights/understanding-the-new-indian-consumer",
+      "b2b-hard-to-reach-decision-makers":
+        "/insights/b2b-hard-to-reach-decision-makers",
+    },
+    report: { "market-entry-research": "/reports/market-entry-research" },
+    "case-study": {
+      "healthcare-research-in-action":
+        "/success-stories/healthcare-research-in-action",
+    },
+    guide: {
+      "choosing-a-research-methodology":
+        "/research-guides/choosing-a-research-methodology",
+      "planning-academic-research":
+        "/research-guides/planning-academic-research",
+    },
+  }
+  return paths[kind]?.[slug] ?? `${base}/${slug}`
+}
 
 export const solutions = createCollection(
   "solution",
@@ -33,7 +109,7 @@ export const solutions = createCollection(
       theme: "Understand people",
       description:
         "Understand needs, behaviours, motivations, attitudes, aspirations and decisions across the consumer journey.",
-      image: "/images/consumer.jpg",
+      image: "/images/solutions/consumer-insights.png",
       journey: [
         "Need",
         "Consideration",
@@ -70,7 +146,7 @@ export const solutions = createCollection(
       theme: "Understand perception",
       description:
         "Understand how a brand lives in people’s minds, how it compares and how perception becomes preference.",
-      image: "/images/market-life.jpg",
+      image: "/images/solutions/brand-research.png",
       journey: [
         "Awareness",
         "Associations",
@@ -105,7 +181,7 @@ export const solutions = createCollection(
       theme: "Understand whether communication works",
       description:
         "Evaluate whether messages are noticed, understood, remembered and capable of changing response or action.",
-      image: "/images/group-discussion.jpg",
+      image: "/images/solutions/communication-research.png",
       journey: ["Message", "Exposure", "Interpretation", "Response", "Action"],
       capabilities: [
         "Concept Evaluation",
@@ -132,7 +208,7 @@ export const solutions = createCollection(
       theme: "Turn ideas into better products",
       description:
         "Bring consumer evidence into innovation from early ideas and concepts through launch and post-launch learning.",
-      image: "/images/consumer.jpg",
+      image: "/images/consumer.png",
       journey: [
         "Idea",
         "Concept",
@@ -168,7 +244,7 @@ export const solutions = createCollection(
       theme: "Find opportunity",
       description:
         "Build an evidence-led view of market structure, demand, competition, channels and commercial potential.",
-      image: "/images/india-city.jpg",
+      image: "/images/solutions/market-assessment.png",
       journey: ["Market", "Segments", "Competitors", "Channels", "Opportunity"],
       capabilities: [
         "Market Sizing",
@@ -188,7 +264,7 @@ export const solutions = createCollection(
       ],
       relationships: {
         methodologies: ["secondary-research", "quantitative", "idi"],
-        industries: ["manufacturing-b2b", "technology", "healthcare"],
+        industries: ["manufacturing", "technology", "healthcare"],
         reports: ["market-entry-research"],
       },
     },
@@ -198,7 +274,7 @@ export const solutions = createCollection(
       theme: "Understand the journey",
       description:
         "Identify touchpoints, service moments and unmet expectations that create or destroy customer loyalty.",
-      image: "/images/market-life.jpg",
+      image: "/images/solutions/customer-experience.png",
       journey: ["Discovery", "Purchase", "Usage", "Service", "Loyalty"],
       capabilities: [
         "Journey Mapping",
@@ -226,7 +302,7 @@ export const solutions = createCollection(
       theme: "Understand value + price",
       description:
         "Explore value perception, price sensitivity, willingness to pay, choice and the trade-offs people make.",
-      image: "/images/consumer.jpg",
+      image: "/images/consumer.png",
       journey: ["Need", "Value", "Trade-off", "Price", "Choice"],
       capabilities: [
         "Price Sensitivity",
@@ -253,7 +329,7 @@ export const solutions = createCollection(
       theme: "Understand complex decision ecosystems",
       description:
         "Reach professional audiences and understand organisational buying, stakeholder influence and value chains.",
-      image: "/images/group-discussion.jpg",
+      image: "/images/solutions/b2b-research.png",
       journey: [
         "OEM",
         "Distributor",
@@ -288,7 +364,7 @@ export const solutions = createCollection(
       theme: "Understand shopping behaviour",
       description:
         "Understand what happens where purchase decisions are made across store, shelf and digital commerce.",
-      image: "/images/market-life.jpg",
+      image: "/images/solutions/retail-shopper.png",
       journey: ["Mission", "Store", "Shelf", "Choice", "Purchase"],
       capabilities: [
         "Shopper Journey",
@@ -311,11 +387,11 @@ export const solutions = createCollection(
     },
     {
       slug: "census",
-      title: "Retail Census",
+      title: "Census and Universe Mapping",
       theme: "Map the market universe",
       description:
         "Map and list the complete shop or outlet universe relevant to a category, product or research objective.",
-      image: "/images/fieldwork-context.jpg",
+      image: "/images/solutions/census-universe-mapping.jpeg",
       journey: ["Define", "Map", "List", "Validate", "Structure"],
       capabilities: [
         "Outlet Mapping",
@@ -343,7 +419,7 @@ export const solutions = createCollection(
       theme: "Community + impact",
       description:
         "Capture community experience with methodological rigour and field sensitivity to support programme improvement.",
-      image: "/images/fieldwork-context.jpg",
+      image: "/images/solutions/social-research.png",
       journey: ["Community", "Behaviour", "Access", "Experience", "Outcomes"],
       capabilities: [
         "Baseline Studies",
@@ -365,6 +441,78 @@ export const solutions = createCollection(
         industries: ["public-sector"],
       },
     },
+    {
+      slug: "startup-market-research",
+      title: "Start-up Research",
+      theme: "De-risk decisions & accelerate PMF",
+      description:
+        "NexGen provides start-up research including market analysis, competitor research, feasibility studies, and growth insights.",
+      image: "/images/research-document.jpg",
+      journey: [
+        "Problem Validation",
+        "TAM / Opportunity",
+        "Concept & MVP",
+        "Pricing & Unit Economics",
+        "Go-To-Market",
+        "Scale & Retention",
+      ],
+      capabilities: [
+        "TAM/SAM/SOM Market Sizing",
+        "Product-Market Fit (PMF) Testing",
+        "Early Adopter & Persona Discovery",
+        "Competitor Intelligence & Moat Mapping",
+        "Willingness-to-Pay & Pricing Elasticity",
+        "Prototype & Usability Validation",
+        "Channel & Go-To-Market Testing",
+        "Pitch Deck & Investor Data Validation",
+      ],
+      questions: [
+        "Is the problem painful enough that customers will pay?",
+        "What is the realistic addressable market size (TAM/SAM/SOM)?",
+        "How do target personas solve this problem today?",
+        "What pricing model maximizes adoption and unit economics?",
+      ],
+      relationships: {
+        methodologies: ["idi", "fgd", "cawi", "ihut", "quantitative"],
+        industries: ["technology", "retail-ecommerce", "healthcare", "fmcg"],
+      },
+    },
+    {
+      slug: "academic-research",
+      title: "Academic Research",
+      theme: "Scholarly Rigor & Fieldwork",
+      description:
+        "NexGen provides reliable academic research including primary data collection, university surveys, longitudinal tracking, and SPSS/Stata analysis for scholars and institutions.",
+      image: "/images/academic.png",
+      journey: [
+        "Research Objectives",
+        "Instrument Review",
+        "Sampling Quotas & Ethics",
+        "Field Execution",
+        "Multi-Tier Validation",
+        "SPSS / Analysis Datasets",
+      ],
+      capabilities: [
+        "PhD Scholar Primary Data Collection",
+        "Faculty & University Survey Execution",
+        "Longitudinal Cohort Studies",
+        "Experimental & RCT Field Support",
+        "Multi-Wave Survey Research",
+        "SPSS / Stata / Excel Datasets",
+        "Local-Language Translation & IDIs",
+        "DPDP Act Ethical Research Standards",
+      ],
+      questions: [
+        "How do we recruit authenticated respondents matching scholarly quotas?",
+        "How is sampling integrity maintained across multi-wave studies?",
+        "Are field survey instruments validated in vernacular dialects?",
+        "How do we prepare clean, peer-review ready statistical datasets?",
+      ],
+      relationships: {
+        methodologies: ["quantitative", "qualitative", "mixed-methods", "capi-f2f"],
+        industries: ["education"],
+      },
+    },
   ],
 )
 
@@ -378,7 +526,7 @@ export const methodologies = createCollection(
       "Quantitative Research",
       "Scale + measurement",
       "Measure behaviours, attitudes and market signals with structured collection, validation and analysis.",
-      "/images/india-city.jpg",
+      "/images/fieldwork-context.jpg",
       ["Question", "Respondents", "Measurement", "Data", "Analysis", "Insight"],
     ],
     [
@@ -386,7 +534,7 @@ export const methodologies = createCollection(
       "Qualitative Research",
       "Human conversation",
       "Explore meaning, language, context and motivation through conversation and observation.",
-      "/images/group-discussion.jpg",
+      "/images/group-discussion.png",
       ["Observation", "Conversation", "Interpretation", "Insight"],
     ],
     [
@@ -394,15 +542,15 @@ export const methodologies = createCollection(
       "Mixed Methods",
       "Depth + scale",
       "Connect human depth with structured measurement and triangulated understanding.",
-      "/images/conversation.jpg",
-      ["Explore", "Hypothesise", "Measure", "Integrate", "Decide"],
+      "/images/conversation.png",
+      ["Explore", "Validate", "Measure", "Integrate", "Decide"],
     ],
     [
       "capi-f2f",
       "CAPI / F2F",
       "Field execution",
       "Structured face-to-face data collection supported by digital instruments and field controls.",
-      "/images/fieldwork-context.jpg",
+      "/images/field-data-collection.jpg",
       ["Programme", "Brief", "Interview", "Monitor", "Validate"],
     ],
     [
@@ -410,7 +558,7 @@ export const methodologies = createCollection(
       "CATI",
       "Structured remote collection",
       "Interviewer-led telephone research with consistent instruments and active supervision.",
-      "/images/workshop.jpg",
+      "/images/research/workshop.jpg",
       ["Sample", "Call", "Interview", "Monitor", "Validate"],
     ],
     [
@@ -418,7 +566,7 @@ export const methodologies = createCollection(
       "CAWI",
       "Digital research",
       "Self-completion online surveys designed around respondent experience and data quality.",
-      "/images/academic.jpg",
+      "/images/academic.png",
       ["Invite", "Respond", "Route", "Complete", "Validate"],
     ],
     [
@@ -426,7 +574,7 @@ export const methodologies = createCollection(
       "Focus Group Discussions",
       "Group conversation",
       "Moderator-led group discussion that reveals language, interaction, agreement and tension.",
-      "/images/group-discussion.jpg",
+      "/images/group-discussion.png",
       ["Recruit", "Moderate", "Discuss", "Observe", "Interpret"],
     ],
     [
@@ -434,7 +582,7 @@ export const methodologies = createCollection(
       "In-Depth Interviews",
       "Deep individual understanding",
       "One-to-one conversation for sensitive, expert or deeply contextual understanding.",
-      "/images/conversation.jpg",
+      "/images/field-interview.jpg",
       ["Recruit", "Build rapport", "Explore", "Probe", "Interpret"],
     ],
     [
@@ -442,23 +590,23 @@ export const methodologies = createCollection(
       "Ethnography",
       "People in context",
       "Observe people in homes, work, shopping and everyday environments.",
-      "/images/market-life.jpg",
+      "/images/conversation.png",
       ["Context", "Observe", "Document", "Interpret", "Insight"],
     ],
     [
       "clt",
-      "Central Location Test",
+      "CLT",
       "Controlled evaluation",
       "Test products, concepts or stimuli in a consistent central environment.",
-      "/images/workshop.jpg",
+      "/images/research/workshop.jpg",
       ["Recruit", "Expose", "Evaluate", "Compare", "Analyse"],
     ],
     [
       "ihut",
-      "In-Home Usage Test",
+      "IHUT",
       "Real-world product use",
       "Understand product experience over time in the respondent’s natural environment.",
-      "/images/consumer.jpg",
+      "/images/consumer.png",
       ["Place", "Use", "Record", "Follow up", "Evaluate"],
     ],
     [
@@ -466,7 +614,7 @@ export const methodologies = createCollection(
       "Mystery Shopping",
       "Experience verification",
       "Observe service and compliance through structured, real-world customer scenarios.",
-      "/images/market-life.jpg",
+      "/images/shopper.png",
       ["Scenario", "Visit", "Observe", "Record", "Improve"],
     ],
     [
@@ -474,7 +622,7 @@ export const methodologies = createCollection(
       "Secondary Research",
       "Existing evidence",
       "Build context through credible existing sources, structured synthesis and gap identification.",
-      "/images/academic.jpg",
+      "/images/academic.png",
       ["Question", "Source", "Review", "Synthesis", "Gap"],
     ],
   ].map(([slug, title, theme, description, image, journey]) => ({
@@ -515,7 +663,7 @@ export const industries = createCollection(
       "fmcg",
       "FMCG",
       "Consumer + shelf",
-      "/images/market-life.jpg",
+      "/images/consumer.png",
       ["Need", "Category", "Shelf", "Choice", "Usage"],
     ],
     [
@@ -535,9 +683,9 @@ export const industries = createCollection(
     ],
     [
       "automotive",
-      "Automotive",
+      "Automobile",
       "Ownership journey",
-      "/images/automotive.jpg",
+      "/images/automobile.png",
       [
         "Awareness",
         "Consideration",
@@ -551,70 +699,70 @@ export const industries = createCollection(
       "bfsi",
       "BFSI",
       "Financial decision",
-      "/images/india-city.jpg",
+      "/images/bfsi.jpg",
       ["Need", "Trust", "Consideration", "Decision", "Usage", "Loyalty"],
     ],
     [
       "retail-ecommerce",
       "Retail & E-commerce",
       "Omnichannel journey",
-      "/images/market-life.jpg",
+      "/images/shopper.png",
       ["Store", "Mobile", "Website", "Marketplace", "Delivery", "Loyalty"],
     ],
     [
       "technology",
       "Technology",
       "Digital adoption",
-      "/images/workshop.jpg",
+      "/images/research/workshop.jpg",
       ["Awareness", "Trial", "Adoption", "Usage", "Retention"],
     ],
     [
       "consumer-durables",
       "Consumer Durables",
       "Considered purchase",
-      "/images/consumer.jpg",
+      "/images/consumer.png",
       ["Need", "Research", "Compare", "Purchase", "Experience"],
     ],
     [
       "education",
       "Education",
       "Learning ecosystem",
-      "/images/academic.jpg",
+      "/images/academic.png",
       ["Learner", "Family", "Institution", "Experience", "Outcome"],
     ],
     [
       "manufacturing-b2b",
       "Manufacturing / B2B",
       "Value chain",
-      "/images/automotive.jpg",
+      "/images/automotive.png",
       ["Supplier", "Manufacturer", "Distributor", "Dealer", "Customer"],
     ],
     [
       "agriculture",
       "Agriculture",
       "Rural ecosystem",
-      "/images/agriculture.jpg",
+      "/images/agriculture.png",
       ["Farmer", "Input supplier", "Dealer", "Field", "Harvest", "Market"],
     ],
     [
       "real-estate",
       "Real Estate",
       "Property decision",
-      "/images/india-city.jpg",
+      "/images/research/property.jpg",
       ["Need", "Location", "Evaluation", "Purchase", "Experience"],
     ],
     [
       "hospitality",
       "Hospitality",
       "Guest journey",
-      "/images/consumer.jpg",
+      "/images/research/hospitality.jpg",
       ["Discovery", "Booking", "Arrival", "Stay", "Return"],
     ],
     [
       "public-sector",
       "Public Sector",
       "Community + impact",
-      "/images/fieldwork-context.jpg",
+      "/images/solutions/social-research.png",
       ["Community", "Behaviour", "Access", "Experience", "Outcomes"],
     ],
   ].map(([slug, title, theme, image, journey]) => ({
@@ -655,18 +803,18 @@ export const fieldwork = createCollection(
   "/data-fieldwork",
   "Data & fieldwork",
   [
-    ["data-collection", "Data Collection"],
-    ["recruitment", "Recruitment"],
-    ["survey-programming", "Survey Programming"],
-    ["translation", "Translation"],
-    ["transcription", "Transcription"],
-    ["data-processing", "Data Processing"],
-  ].map(([slug, title]) => ({
+    ["data-collection", "Data Collection", "/images/field-data-collection.jpg"],
+    ["recruitment", "Recruitment", "/images/field-recruitment.jpg"],
+    ["survey-programming", "Survey Programming", "/images/research-document.jpg"],
+    ["translation", "Translation", "/images/solutions/communication-research.png"],
+    ["transcription", "Transcription", "/images/field-interview.jpg"],
+    ["data-processing", "Data Processing", "/images/research/workshop.jpg"],
+  ].map(([slug, title, image]) => ({
     slug,
     title,
     theme: "People + process + technology",
     description: `Reliable ${title.toLowerCase()} supported by defined protocols, centralised management and structured validation.`,
-    image: "/images/fieldwork-context.jpg",
+    image: image || "/images/field-data-collection.jpg",
     journey: [
       "Specification",
       "Set-up",
@@ -696,196 +844,100 @@ export const fieldwork = createCollection(
   })),
 )
 
-export const academic = createCollection(
-  "academic",
-  "/academic-research",
-  "Academic research",
-  [
-    ["data-collection", "Academic Data Collection"],
-    ["longitudinal", "Longitudinal Research"],
-    ["experimental", "Experimental Research"],
-    ["multi-wave", "Multi-Wave Research"],
-    ["quantitative", "Academic Quantitative Research"],
-    ["qualitative", "Academic Qualitative Research"],
-  ].map(([slug, title]) => ({
-    slug,
-    title,
-    theme: "Academic rigour",
-    description: `${title} support for researchers, universities, PhD scholars, faculty and academic institutions.`,
-    image: "/images/academic.jpg",
+export const academic: ContentEntry[] = []
+
+export const resources: ContentEntry[] = []
+export const reports: ContentEntry[] = []
+export const caseStudies: ContentEntry[] = []
+export const guides: ContentEntry[] = []
+
+export const resourceCategories: ContentEntry[] = [
+  {
+    slug: "success-stories",
+    title: "Success Stories",
+    theme: "Research in action",
+    description:
+      "Capability-led research case stories structured around challenge, design, methodology, fieldwork and insight.",
+    image: "/images/healthcare.jpg",
+    kind: "case-study",
+    eyebrow: "Case Studies",
+    path: "/resources/success-stories",
+    journey: ["Challenge", "Design", "Execution", "Insight", "Impact"],
+    capabilities: ["Stakeholder Mapping", "Qualitative Research", "Impact Studies"],
+    questions: [
+      "How do challenges translate into research?",
+      "What does real-world execution look like?",
+    ],
+    relationships: {},
+  },
+  {
+    slug: "insights",
+    title: "Insights",
+    theme: "Perspectives & Trends",
+    description:
+      "Strategic thinking and industry perspectives covering custom market research solutions designed around core commercial decisions.",
+    image: "/images/shopper.png",
+    kind: "insight",
+    eyebrow: "Knowledge Hub",
+    path: "/resources/insights",
+    journey: ["Observation", "Context", "Analysis", "Perspective"],
+    capabilities: ["Consumer Trends", "Market Intelligence", "B2B Dynamics"],
+    questions: [
+      "What is changing in the market?",
+      "Where are the emerging opportunities?",
+    ],
+    relationships: {},
+  },
+  {
+    slug: "reports",
+    title: "Reports",
+    theme: "Executive Deliverables",
+    description:
+      "Illustrative research report structures demonstrating evidence synthesis, executive summaries and strategic implications.",
+    image: "/images/research-document.jpg",
+    kind: "report",
+    eyebrow: "Report Library",
+    path: "/resources/reports",
     journey: [
-      "Question",
-      "Literature",
-      "Design",
-      "Data",
-      "Analysis",
-      "Findings",
-      "Publication",
+      "Executive Summary",
+      "Methodology",
+      "Evidence",
+      "Strategic Implications",
     ],
     capabilities: [
-      "Research design support",
-      "Primary data collection",
-      "Survey programming",
-      "Translation",
-      "Transcription",
-      "Coding & tabulation",
+      "Market Intelligence",
+      "Feasibility Frameworks",
+      "Reporting Templates",
     ],
     questions: [
-      "What design is approved?",
-      "What evidence is required?",
-      "How should execution be controlled?",
-      "What format supports analysis?",
+      "How is evidence structured?",
+      "What do executive deliverables look like?",
     ],
-    relationships: {
-      methodologies: ["quantitative", "qualitative"],
-      guides: ["planning-academic-research"],
-    },
-  })),
-)
-
-export const resources = createCollection(
-  "insight",
-  "/resources/insights",
-  "Knowledge hub",
-  [
-    {
-      slug: "understanding-the-new-indian-consumer",
-      title: "Understanding the New Indian Consumer",
-      theme: "Consumer behaviour",
-      description:
-        "Why geography, context, aspiration and market access require a wider research lens.",
-      image: "/images/market-life.jpg",
-      journey: ["Context", "Behaviour", "Signal", "Interpretation"],
-      capabilities: ["Consumer Trends", "Market Intelligence", "Human Context"],
-      questions: ["What is changing?", "What should researchers observe?"],
-      relationships: {
-        solutions: ["consumer-insights"],
-        industries: ["fmcg"],
-        methodologies: ["mixed-methods"],
-      },
-    },
-    {
-      slug: "b2b-hard-to-reach-decision-makers",
-      title: "Researching Hard-to-Reach B2B Decision-Makers",
-      theme: "B2B",
-      description:
-        "Practical considerations for specialised recruitment, domain context and expert interviewing.",
-      image: "/images/conversation.jpg",
-      journey: ["Define", "Recruit", "Interview", "Interpret"],
-      capabilities: ["B2B", "Recruitment", "Expert Interviews"],
-      questions: ["Who has decision influence?", "How should they be reached?"],
-      relationships: {
-        solutions: ["b2b"],
-        methodologies: ["idi"],
-        industries: ["manufacturing-b2b"],
-      },
-    },
-  ],
-)
-
-export const reports = createCollection(
-  "report",
-  "/resources/reports",
-  "Sample reports",
-  [
-    {
-      slug: "market-entry-research",
-      title: "Market Entry Research",
-      theme: "Illustrative research report",
-      description:
-        "A sample structure for organising market context, objective, methodology, evidence and implications.",
-      image: "/images/india-city.jpg",
-      journey: [
-        "Overview",
-        "Objective",
-        "Methodology",
-        "Evidence",
-        "Implications",
-      ],
-      capabilities: [
-        "Market Intelligence",
-        "Secondary + Primary",
-        "Sample Report",
-      ],
-      questions: ["What is the objective?", "How is evidence structured?"],
-      relationships: {
-        solutions: ["market-assessment"],
-        methodologies: ["secondary-research"],
-        industries: ["technology"],
-      },
-    },
-  ],
-)
-
-export const caseStudies = createCollection(
-  "case-study",
-  "/resources/success-stories",
-  "Research in action",
-  [
-    {
-      slug: "healthcare-research-in-action",
-      title: "Mapping a Healthcare Stakeholder Journey",
-      theme: "Healthcare",
-      description:
-        "A verified capability story structure covering objective, design, fieldwork, analysis and insight without disclosing unsupported outcomes.",
-      image: "/images/healthcare.jpg",
-      journey: ["Challenge", "Objective", "Design", "Fieldwork", "Insight"],
-      capabilities: [
-        "Stakeholder Mapping",
-        "Qualitative Research",
-        "Healthcare",
-      ],
-      questions: [
-        "What needed to be understood?",
-        "Which stakeholders mattered?",
-      ],
-      relationships: {
-        solutions: ["consumer-insights"],
-        methodologies: ["idi"],
-        industries: ["healthcare"],
-        reports: ["market-entry-research"],
-      },
-    },
-  ],
-)
-
-export const guides = createCollection(
-  "guide",
-  "/resources/research-guides",
-  "Research guides",
-  [
-    {
-      slug: "choosing-a-research-methodology",
-      title: "Choosing a Research Methodology",
-      theme: "Method planning",
-      description:
-        "A practical guide to matching the research question with depth, scale and integration.",
-      image: "/images/workshop.jpg",
-      journey: ["Question", "Audience", "Evidence", "Method", "Decision"],
-      capabilities: ["Qualitative", "Quantitative", "Mixed Methods"],
-      questions: ["What must be understood?", "Which evidence is appropriate?"],
-      relationships: {
-        methodologies: ["qualitative", "quantitative", "mixed-methods"],
-        solutions: ["consumer-insights"],
-      },
-    },
-    {
-      slug: "planning-academic-research",
-      title: "Planning Academic Data Collection",
-      theme: "Academic research",
-      description:
-        "A structured guide to making approved academic designs execution-ready.",
-      image: "/images/academic.jpg",
-      journey: ["Design", "Instrument", "Fieldwork", "Data", "Analysis"],
-      capabilities: ["Academic Research", "Data Collection", "Quality"],
-      questions: [
-        "Is the design execution-ready?",
-        "How will quality be protected?",
-      ],
-      relationships: { methodologies: ["quantitative", "qualitative"] },
-    },
-  ],
-)
+    relationships: {},
+  },
+  {
+    slug: "research-guides",
+    title: "Research Guides",
+    theme: "Practical Frameworks",
+    description:
+      "Educational frameworks for selecting appropriate research methodologies and translating commercial questions into structured evidence plans.",
+    image: "/images/workshop.jpg",
+    kind: "guide",
+    eyebrow: "Education & Planning",
+    path: "/resources/research-guides",
+    journey: ["Question", "Audience", "Evidence", "Method", "Decision"],
+    capabilities: [
+      "Methodology Selection",
+      "Fieldwork Planning",
+      "Academic Research",
+    ],
+    questions: [
+      "How to choose the right methodology?",
+      "How to plan fieldwork effectively?",
+    ],
+    relationships: {},
+  },
+]
 
 export const catalog: ContentEntry[] = [
   ...solutions,
@@ -893,10 +945,7 @@ export const catalog: ContentEntry[] = [
   ...industries,
   ...fieldwork,
   ...academic,
-  ...resources,
-  ...reports,
-  ...caseStudies,
-  ...guides,
+  ...resourceCategories,
 ]
 
 export const getEntry = (kind: ContentKind, slug: string) =>
