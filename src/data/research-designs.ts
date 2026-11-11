@@ -13,6 +13,36 @@ export interface ResearchDesign {
   secondary: string
 }
 
+const imagePaths: Record<string, string> = {
+  academic: "/images/academic.png",
+  agriculture: "/images/agriculture.png",
+  automotive: "/images/automotive.png",
+  consumer: "/images/consumer.png",
+  conversation: "/images/conversation.png",
+  "India-city": "/images/india-city.jpg",
+  "fieldwork-context": "/images/fieldwork-context.jpg",
+  "group-discussion": "/images/group-discussion.png",
+  "research-document-review": "/images/research-document.jpg",
+  workshop: "/images/research/workshop.jpg",
+  "research/farmer": "/images/research/farmer.png",
+  "research/shopper": "/images/research/shopper.png",
+  "research/workshop": "/images/research/workshop.jpg",
+  "research/conversation": "/images/research/conversation.jpg",
+  "research/packaging": "/images/research/packaging.jpg",
+  "research/payment": "/images/research/payment.jpg",
+  bfsi: "/images/bfsi.jpg",
+  "bfsi-fintech": "/images/bfsi-fintech.jpg",
+  "solutions/consumer-insights": "/images/solutions/consumer-insights.png",
+  "solutions/brand-research": "/images/solutions/brand-research.png",
+  "solutions/communication-research": "/images/solutions/communication-research.png",
+  "solutions/market-assessment": "/images/solutions/market-assessment.png",
+  "solutions/customer-experience": "/images/solutions/customer-experience.png",
+  "solutions/b2b": "/images/solutions/b2b-research.png",
+  "solutions/retail-shopper": "/images/solutions/retail-shopper.png",
+  "solutions/census": "/images/solutions/census-universe-mapping.jpeg",
+  "solutions/social-research": "/images/solutions/social-research.png",
+}
+
 // Compositions follow the subject, not a single reskinned detail-page template.
 const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, ResearchDesign["navigation"], ResearchIconName, string, string]> =
   {
@@ -22,7 +52,7 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
       "bento",
       "bar",
       "people",
-      "consumer",
+      "solutions/consumer-insights",
       "research/conversation",
     ],
     "/solutions/brand-research": [
@@ -31,7 +61,7 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
       "tiles",
       "rail",
       "target",
-      "research/shopper",
+      "solutions/brand-research",
       "research/workshop",
     ],
     "/solutions/communication-research": [
@@ -40,7 +70,7 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
       "rows",
       "bar",
       "chat",
-      "group-discussion",
+      "solutions/communication-research",
       "research/conversation",
     ],
     "/solutions/product-innovation": [
@@ -58,8 +88,8 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
       "tiles",
       "bar",
       "compass",
-      "india-city",
-      "research/shopper",
+      "solutions/market-assessment",
+      "research-document-review",
     ],
     "/solutions/customer-experience": [
       "offset",
@@ -67,8 +97,8 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
       "bento",
       "bar",
       "heart",
+      "solutions/customer-experience",
       "research/conversation",
-      "research/payment",
     ],
     "/solutions/pricing": [
       "framed",
@@ -85,8 +115,8 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
       "accordion",
       "rail",
       "briefcase",
+      "solutions/b2b",
       "research/workshop",
-      "research/conversation",
     ],
     "/solutions/retail-shopper": [
       "collage",
@@ -94,8 +124,8 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
       "rows",
       "bar",
       "shop",
+      "solutions/retail-shopper",
       "research/shopper",
-      "market-life",
     ],
     "/solutions/census": [
       "framed",
@@ -103,7 +133,7 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
       "bento",
       "bar",
       "map",
-      "india-city",
+      "solutions/census",
       "fieldwork-context",
     ],
     "/solutions/social-research": [
@@ -112,7 +142,7 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
       "tiles",
       "rail",
       "people",
-      "fieldwork-context",
+      "solutions/social-research",
       "research/farmer",
     ],
     "/methodologies/quantitative": [
@@ -193,7 +223,7 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
       "bento",
       "rail",
       "eye",
-      "market-life",
+      "conversation",
       "research/farmer",
     ],
     "/methodologies/mystery-shopping": [
@@ -214,7 +244,7 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
       "research-document-review",
       "academic",
     ],
-    "/industries/fmcg": [
+    "/fmcg-market-research": [
       "studio",
       "sage",
       "bento",
@@ -223,7 +253,7 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
       "research/shopper",
       "research/packaging",
     ],
-    "/industries/healthcare": [
+    "/healthcare-market-research": [
       "offset",
       "blue",
       "tiles",
@@ -232,7 +262,7 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
       "healthcare",
       "research/conversation",
     ],
-    "/industries/automotive": [
+    "/automobile-market-research": [
       "panorama",
       "lilac",
       "rows",
@@ -241,16 +271,16 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
       "automotive",
       "research/workshop",
     ],
-    "/industries/bfsi": [
+    "/bfsi-market-research": [
       "framed",
       "sage",
       "bento",
       "rail",
       "bank",
-      "research/payment",
-      "research/conversation",
+      "bfsi",
+      "bfsi-fintech",
     ],
-    "/industries/retail-ecommerce": [
+    "/retail-ecommerce-market-research": [
       "collage",
       "sand",
       "tiles",
@@ -259,7 +289,7 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
       "research/shopper",
       "research/payment",
     ],
-    "/industries/technology": [
+    "/technology-market-research": [
       "studio",
       "blue",
       "rows",
@@ -268,7 +298,7 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
       "research/workshop",
       "research/payment",
     ],
-    "/industries/consumer-durables": [
+    "/consumer-durables-research": [
       "portrait",
       "lilac",
       "tiles",
@@ -277,7 +307,7 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
       "consumer",
       "research/shopper",
     ],
-    "/industries/education": [
+    "/industries/education-research": [
       "editorial",
       "rose",
       "bento",
@@ -286,7 +316,7 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
       "academic",
       "research/workshop",
     ],
-    "/industries/manufacturing-b2b": [
+    "/manufacturing-research": [
       "offset",
       "sand",
       "accordion",
@@ -295,7 +325,7 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
       "automotive",
       "research/workshop",
     ],
-    "/industries/agriculture": [
+    "/agriculture-research": [
       "panorama",
       "sage",
       "bento",
@@ -304,16 +334,16 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
       "research/farmer",
       "agriculture",
     ],
-    "/industries/real-estate": [
+    "/real-estate-research": [
       "portrait",
       "sand",
       "rows",
       "bar",
       "building",
       "research/property",
-      "india-city",
+      "research-document-review",
     ],
-    "/industries/hospitality": [
+    "/hospitality-research": [
       "editorial",
       "sage",
       "tiles",
@@ -322,16 +352,16 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
       "research/hospitality",
       "research/conversation",
     ],
-    "/industries/public-sector": [
+    "/public-sector-research": [
       "framed",
       "sand",
       "bento",
       "bar",
       "building",
       "fieldwork-context",
-      "india-city",
+      "solutions/social-research",
     ],
-    "/data-fieldwork/data-collection": [
+    "/data-collection-services": [
       "collage",
       "blue",
       "tiles",
@@ -340,7 +370,7 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
       "fieldwork-context",
       "consumer",
     ],
-    "/data-fieldwork/recruitment": [
+    "/recruitment-services": [
       "offset",
       "rose",
       "bento",
@@ -358,7 +388,7 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
       "research-document-review",
       "research/workshop",
     ],
-    "/data-fieldwork/translation": [
+    "/translation-services": [
       "editorial",
       "sand",
       "tiles",
@@ -367,7 +397,7 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
       "academic",
       "research/conversation",
     ],
-    "/data-fieldwork/transcription": [
+    "/transcription-services": [
       "portrait",
       "rose",
       "tiles",
@@ -376,7 +406,7 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
       "conversation",
       "research-document-review",
     ],
-    "/data-fieldwork/data-processing": [
+    "/data-processing-services": [
       "framed",
       "sage",
       "bento",
@@ -387,16 +417,51 @@ const designs: Record<string, [HeroLayout, ResearchDesign["tone"], CardLayout, R
     ],
   }
 
+const normalizeResearchPath = (path: string) => {
+  const map: Record<string, string> = {
+    "/consumer-insights-research": "/solutions/consumer-insights",
+    "/brand-research": "/solutions/brand-research",
+    "/communication-research": "/solutions/communication-research",
+    "/product-and-innovation-research": "/solutions/product-innovation",
+    "/feasibility-study-and-market-assessment": "/solutions/market-assessment",
+    "/customer-experience": "/solutions/customer-experience",
+    "/pricing-research": "/solutions/pricing",
+    "/b2b-market-research-company": "/solutions/b2b",
+    "/retail-shopper": "/solutions/retail-shopper",
+    "/census-mapping-services": "/solutions/census",
+    "/social-research": "/solutions/social-research",
+    "/quantitative-research": "/methodologies/quantitative",
+    "/qualitative-research": "/methodologies/qualitative",
+    "/mixed-methods-research": "/methodologies/mixed-methods",
+    "/capi-f2f": "/methodologies/capi-f2f",
+    "/cati": "/methodologies/cati",
+    "/cawi": "/methodologies/cawi",
+    "/focus-group-discussion": "/methodologies/fgd",
+    "/in-depth-interview": "/methodologies/idi",
+    "/ethnography-research": "/methodologies/ethnography",
+    "/central-location-test": "/methodologies/clt",
+    "/ihut": "/methodologies/ihut",
+    "/mystery-shopping": "/methodologies/mystery-shopping",
+    "/secondary-market-research": "/methodologies/secondary-research",
+  }
+  return map[path] ?? path
+}
+
 export function getResearchDesign(path: string): ResearchDesign {
+  const resolvedPath = designs[path] ? path : normalizeResearchPath(path)
   const [hero, tone, cards, navigation, icon, primary, secondary] =
-    designs[path] ?? designs["/solutions/consumer-insights"]
+    designs[resolvedPath] ?? designs[path] ?? designs["/solutions/consumer-insights"]
   return {
     hero,
     tone,
     cards,
     navigation,
     icon,
-    primary: `/images/${primary}.jpg`,
-    secondary: `/images/${secondary}.jpg`,
+    primary:
+      imagePaths[primary] ??
+      (primary.startsWith("/") ? primary : `/images/${primary}.jpg`),
+    secondary:
+      imagePaths[secondary] ??
+      (secondary.startsWith("/") ? secondary : `/images/${secondary}.jpg`),
   }
 }
