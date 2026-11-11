@@ -79,6 +79,22 @@
     "title": "Ethnography & Contextual Research",
     "headline": "Understand How People Behave in Real-Life Settings."
   },
+  "/central-location-test": {
+    "title": "Central Location Testing (CLT)",
+    "headline": "Evaluate Products, Concepts and Stimuli in a Consistent Environment."
+  },
+  "/methodologies/clt": {
+    "title": "Central Location Testing (CLT)",
+    "headline": "Evaluate Products, Concepts and Stimuli in a Consistent Environment."
+  },
+  "/ihut": {
+    "title": "In-Home Usage Testing (IHUT)",
+    "headline": "Understand Product Experience and Repeat Usage in Real-World Settings."
+  },
+  "/methodologies/ihut": {
+    "title": "In-Home Usage Testing (IHUT)",
+    "headline": "Understand Product Experience and Repeat Usage in Real-World Settings."
+  },
   "/methodologies/mystery-shopping": {
     "title": "Mystery Shopping",
     "headline": "Understand Your Service from a Customer's Point of View."
@@ -87,63 +103,63 @@
     "title": "Secondary Research & Market Intelligence",
     "headline": "Make Better Decisions with Existing Market Information."
   },
-  "/industries/fmcg": {
+  "/fmcg-market-research": {
     "title": "FMCG & Consumer Goods",
     "headline": "Understand Consumers, Products and Buying Behaviour."
   },
-  "/industries/healthcare": {
+  "/healthcare-market-research": {
     "title": "Healthcare & Pharmaceutical Research",
     "headline": "Understand Patients, Healthcare Professionals and the Market."
   },
-  "/industries/automotive": {
-    "title": "Automotive & Mobility",
+  "/automobile-market-research": {
+    "title": "Automobile & Mobility",
     "headline": "Understand Vehicle Buyers, Owners and Changing Mobility Needs."
   },
-  "/industries/bfsi": {
+  "/bfsi-market-research": {
     "title": "Banking, Financial Services & Insurance",
     "headline": "Understand Financial Customers and Their Changing Needs."
   },
-  "/industries/retail-ecommerce": {
+  "/retail-ecommerce-market-research": {
     "title": "Retail & E-commerce",
     "headline": "Understand How Customers Shop Online and Offline."
   },
-  "/industries/technology": {
+  "/technology-market-research": {
     "title": "Technology & Digital",
     "headline": "Understand Technology Users, Buyers and Their Needs."
   },
-  "/industries/consumer-durables": {
+  "/consumer-durables-research": {
     "title": "Consumer Durables",
     "headline": "Understand What Customers Look for in Durable Products."
   },
-  "/industries/education": {
+  "/industries/education-research": {
     "title": "Education & Academic Research",
     "headline": "Understand Students, Institutions and Education Needs."
   },
-  "/industries/manufacturing-b2b": {
-    "title": "Manufacturing & B2B Research",
+  "/manufacturing-research": {
+    "title": "Manufacturing Research",
     "headline": "Understand Industrial Buyers, Markets and Business Needs."
   },
-  "/industries/agriculture": {
+  "/agriculture-research": {
     "title": "Agriculture & Agribusiness",
     "headline": "Understand the Farmer. Understand the Market."
   },
-  "/industries/real-estate": {
+  "/real-estate-research": {
     "title": "Real Estate & Property",
     "headline": "Understand the People and Market Behind Every Property Decision."
   },
-  "/industries/hospitality": {
+  "/hospitality-research": {
     "title": "Hospitality, Travel & Tourism",
     "headline": "Understand Guests. Improve the Experience They Remember."
   },
-  "/industries/public-sector": {
+  "/public-sector-research": {
     "title": "Public Sector & Government",
     "headline": "Understand Citizens. Improve Public Services."
   },
-  "/data-fieldwork/data-collection": {
+  "/data-collection-services": {
     "title": "Data Collection & Fieldwork",
     "headline": "Reliable Fieldwork for Better Research."
   },
-  "/data-fieldwork/recruitment": {
+  "/recruitment-services": {
     "title": "Respondent & Participant Recruitment",
     "headline": "The Quality of Research Starts with the Right Participants."
   },
@@ -151,15 +167,15 @@
     "title": "Survey Programming",
     "headline": "Turn Research Questionnaires into Ready-to-Use Surveys."
   },
-  "/data-fieldwork/translation": {
+  "/translation-services": {
     "title": "Translation & Localisation",
     "headline": "Making Research Clear and Easy to Understand in Every Language"
   },
-  "/data-fieldwork/transcription": {
+  "/transcription-services": {
     "title": "Transcription Services",
     "headline": "Turning Research Recordings into Clear Written Records"
   },
-  "/data-fieldwork/data-processing": {
+  "/data-processing-services": {
     "title": "Data Processing, Coding & Tabulation",
     "headline": "Preparing Raw Research Data for Analysis"
   }
