@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, type ReactNode } from "react"
 import { Link } from "react-router"
 import type { ContentEntry } from "@/types/content"
 import type {
@@ -17,10 +17,16 @@ import { getResearchDesign } from "@/data/research-designs"
 import "@/styles/research-detail.css"
 
 const categories = {
-  solution: { name: "Research solutions", path: "/solutions" },
-  methodology: { name: "Research methodologies", path: "/methodologies" },
+  solution: {
+    name: "Research solutions",
+    path: "/market-research-solutions-provider",
+  },
+  methodology: {
+    name: "Research methodologies",
+    path: "/research-methodologies",
+  },
   industry: { name: "Industry expertise", path: "/industries" },
-  fieldwork: { name: "Data & fieldwork", path: "/data-fieldwork" },
+  fieldwork: { name: "Data & fieldwork", path: "/field-data-work-services" },
 }
 
 function splitLabel(text: string) {
@@ -28,7 +34,7 @@ function splitLabel(text: string) {
   return match ? { title: match[1], description: match[2] } : null
 }
 
-function inlineText(text: string) {
+function inlineText(text: string): ReactNode {
   if (text.startsWith("Email: ")) {
     const address = text.slice(7)
     return (
@@ -44,6 +50,31 @@ function inlineText(text: string) {
         Phone: <a href={`tel:${number.replace(/[^\d+]/g, "")}`}>{number}</a>
       </>
     )
+  }
+  if (text.includes("[")) {
+    const linkRegex = /\[([^\]]+)\]\(([^)]+)\)/g
+    const parts: ReactNode[] = []
+    let lastIndex = 0
+    let match: RegExpExecArray | null
+
+    while ((match = linkRegex.exec(text)) !== null) {
+      if (match.index > lastIndex) {
+        parts.push(text.slice(lastIndex, match.index))
+      }
+      const [_, anchorText, url] = match
+      parts.push(
+        <Link key={match.index} to={url} className="rd-inline-link">
+          {anchorText}
+        </Link>
+      )
+      lastIndex = linkRegex.lastIndex
+    }
+
+    if (lastIndex < text.length) {
+      parts.push(text.slice(lastIndex))
+    }
+
+    return parts
   }
   return text
 }
@@ -93,7 +124,6 @@ function SectionContent({
             return (
               <li key={block.text}>
                 <span className="rd-lifecycle-number">
-                  {String(index + 1).padStart(2, "0")}
                   <ResearchIcon
                     name={
                       [
@@ -151,7 +181,7 @@ function SectionContent({
                       </summary>
                       {parts && (
                         <div className="rd-card-copy">
-                          <p>{parts.description}</p>
+                          <p>{inlineText(parts.description)}</p>
                         </div>
                       )}
                     </details>
@@ -172,9 +202,7 @@ function SectionContent({
                 return (
                   <li key={block.text}>
                     <span className="rd-item-mark" aria-hidden="true">
-                      {process ? (
-                        String(itemIndex + 1).padStart(2, "0")
-                      ) : (
+                      {!process && (
                         <ResearchIcon
                           name={iconForResearch(
                             parts?.title ?? block.text,
@@ -187,10 +215,10 @@ function SectionContent({
                       {parts ? (
                         <>
                           <h3>{parts.title}</h3>
-                          <p>{parts.description}</p>
+                          <p>{inlineText(parts.description)}</p>
                         </>
                       ) : (
-                        <p>{block.text}</p>
+                        <p>{inlineText(block.text)}</p>
                       )}
                     </div>
                   </li>
@@ -207,16 +235,14 @@ function SectionContent({
           step += 1
           const headingIcon = (
             <span className="rd-card-icon" aria-hidden="true">
-              {process ? (
-                String(step).padStart(2, "0")
-              ) : (
+              {!process && (
                 <ResearchIcon name={iconForResearch(heading, icon)} />
               )}
             </span>
           )
           const paragraphs = group.blocks
             .slice(1)
-            .map((block, i) => <p key={i}>{block.text}</p>)
+            .map((block, i) => <p key={i}>{inlineText(block.text)}</p>)
           if (
             accordion &&
             !process &&
@@ -282,7 +308,6 @@ export default function ResearchDetailPage({
 }) {
   const category =
     categories[(entry.kind as keyof typeof categories)] ?? categories.solution
-  const [active, setActive] = useState("overview")
   const design = getResearchDesign(entry.path)
   const capabilityIndex = content.sections.findIndex((section) =>
     /solutions|services|methods|approach|capabilities|research areas|can we map/i.test(
@@ -301,18 +326,6 @@ export default function ResearchDetailPage({
 
   useEffect(() => {
     setPageMetadata(content.title, content.intro[0], entry.path)
-    setActive("overview")
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((item) => item.isIntersecting)
-        if (visible.length) setActive(visible[0].target.id)
-      },
-      { rootMargin: "-20% 0px -55% 0px", threshold: 0 },
-    )
-    document
-      .querySelectorAll(".research-detail [data-section]")
-      .forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
   }, [entry.path, content])
 
   return (
@@ -333,16 +346,9 @@ export default function ResearchDetailPage({
                 : content.intro[0]}
             </p>
             <div className="rd-hero-actions">
-              <ButtonLink href="/request-proposal">
+              <ButtonLink href="/contact">
                 Discuss your research
               </ButtonLink>
-              <a
-                className="rd-explore-link"
-                href={`#research-section-${Math.max(0, capabilityIndex)}`}
-              >
-                Explore our approach
-                <ArrowIcon />
-              </a>
             </div>
           </div>
           <div className="rd-hero-composition">
@@ -381,35 +387,6 @@ export default function ResearchDetailPage({
       </section>
 
       <div className="rd-layout">
-        <aside className="rd-sidebar">
-          <nav aria-label="On this page">
-            <span className="rd-nav-title">On this page</span>
-            <a
-              href="#overview"
-              aria-current={active === "overview" ? "location" : undefined}
-            >
-              Overview
-            </a>
-            {content.sections.map((section, index) => (
-              <a
-                href={`#research-section-${index}`}
-                key={index}
-                aria-current={
-                  active === `research-section-${index}`
-                    ? "location"
-                    : undefined
-                }
-              >
-                {section.title}
-              </a>
-            ))}
-          </nav>
-          <Link className="rd-brief-link" to="/request-proposal">
-            Have a research brief?
-            <ArrowIcon />
-          </Link>
-        </aside>
-
         <div className="rd-body">
           <section className="rd-overview" id="overview" data-section>
             <div className="rd-overview-copy">
@@ -422,7 +399,7 @@ export default function ResearchDetailPage({
                   : content.headline}
               </h2>
               {content.intro.map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
+                <p key={index}>{inlineText(paragraph)}</p>
               ))}
             </div>
             <figure className="rd-overview-photo">
@@ -466,19 +443,20 @@ export default function ResearchDetailPage({
               {/^(?:Need |Planning |Plan Your|Get a Better|Build a Stronger|Make Better)/.test(
                 section.title,
               ) && (
-                <Link
-                  className="rd-section-link"
-                  to={
-                    entry.slug === "education"
-                      ? "/academic-research"
-                      : "/request-proposal"
-                  }
-                >
-                  {entry.slug === "education"
-                    ? "Explore academic research support"
-                    : "Discuss your requirements"}
-                  <ArrowIcon />
-                </Link>
+                entry.slug === "education" ? (
+                  <a
+                    className="rd-section-link"
+                    href="https://nexgenacademicresearch.com/"
+                  >
+                    Explore academic research
+                    <ArrowIcon />
+                  </a>
+                ) : (
+                  <Link className="rd-section-link" to="/contact">
+                    Discuss your requirements
+                    <ArrowIcon />
+                  </Link>
+                )
               )}
             </section>
           ))}
@@ -494,7 +472,7 @@ export default function ResearchDetailPage({
               <a href="mailto:mail@nexgenint.com">mail@nexgenint.com</a>
               <a href="tel:+919873177449">+91-98731 77449</a>
             </div>
-            <ButtonLink href="/request-proposal">
+            <ButtonLink href="/contact">
               Share your research brief
             </ButtonLink>
           </section>
