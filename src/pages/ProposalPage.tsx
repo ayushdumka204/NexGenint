@@ -6,9 +6,10 @@ export default function ProposalPage() {
   useEffect(
     () =>
       setPageMetadata(
-        "Request a Research Proposal",
-        "Submit a focused research requirement to NexGen for discussion and proposal design.",
-        "/request-proposal",
+        "Contact | market research service provider firm in delhi, india",
+        "Connect with NexGen Market Research in New Delhi for consumer insights, B2B/B2C surveys, PAN-India fieldwork, and custom research proposals.",
+        "/contact",
+        "market research services, market research proposal, market research firm, market research consulting firm"
       ),
     [],
   )
