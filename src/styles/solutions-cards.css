@@ -1,0 +1,468 @@
+/* ==========================================================================
+   SOLUTIONS, METHODOLOGIES, INDUSTRIES, FIELDWORK & RESOURCES DIRECTORY CARD GRID
+   Routes: /market-research-solutions-provider, /research-methodologies, /industries, /field-data-work-services & /resources
+   Executive Research Cards: Balanced spacing, elegant gapping & equal dimensions
+   ========================================================================== */
+
+/* Page container & header styling */
+.collection-page--solution,
+.collection-page--methodology,
+.collection-page--industry,
+.collection-page--fieldwork,
+.collection-page--resources,
+.collection-page--case-study {
+  background: #f8fafc;
+}
+
+.collection-page--solution .collection-hero,
+.collection-page--methodology .collection-hero,
+.collection-page--industry .collection-hero,
+.collection-page--fieldwork .collection-hero,
+.collection-page--resources .collection-hero,
+.collection-page--case-study .collection-hero {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-bottom: 1px solid #e2e8f0;
+  padding: 80px max(24px, calc((100vw - 1200px) / 2)) 64px;
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.collection-page--solution .collection-hero .eyebrow,
+.collection-page--methodology .collection-hero .eyebrow,
+.collection-page--industry .collection-hero .eyebrow,
+.collection-page--fieldwork .collection-hero .eyebrow,
+.collection-page--resources .collection-hero .eyebrow,
+.collection-page--case-study .collection-hero .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #1e3a8a;
+  background: #e0e7ff;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  width: fit-content;
+  margin-bottom: 18px;
+}
+
+.collection-page--solution .collection-hero h1,
+.collection-page--methodology .collection-hero h1,
+.collection-page--industry .collection-hero h1,
+.collection-page--fieldwork .collection-hero h1,
+.collection-page--resources .collection-hero h1,
+.collection-page--case-study .collection-hero h1 {
+  font-size: clamp(36px, 4.8vw, 56px);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #0f172a;
+  letter-spacing: -0.03em;
+  margin: 0 0 16px 0;
+  max-width: 860px;
+}
+
+.collection-page--solution .collection-hero p,
+.collection-page--methodology .collection-hero p,
+.collection-page--industry .collection-hero p,
+.collection-page--fieldwork .collection-hero p,
+.collection-page--resources .collection-hero p,
+.collection-page--case-study .collection-hero p {
+  font-size: clamp(16px, 1.6vw, 18.5px);
+  color: #475569;
+  line-height: 1.6;
+  max-width: 700px;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   GRID: Clean 3-column layout with generous gaps
+   -------------------------------------------------------------------------- */
+.collection-page--solution .collection-index,
+.collection-page--methodology .collection-index,
+.collection-page--industry .collection-index,
+.collection-page--fieldwork .collection-index,
+.collection-page--case-study .collection-index {
+  width: min(calc(100% - 48px), 1200px) !important;
+  margin: 0 auto !important;
+  padding: 60px 0 96px !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 36px 32px !important; /* Visibly distinct spacing between cards */
+  overflow: visible !important;
+}
+
+/* Resources Page: 4 Cards Dedicated Showcase Grid */
+.collection-page--resources .collection-index {
+  width: min(calc(100% - 48px), 1260px) !important;
+  margin: 0 auto !important;
+  padding: 60px 0 96px !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 32px 24px !important;
+  overflow: visible !important;
+}
+
+/* --------------------------------------------------------------------------
+   INDIVIDUAL CARD: Clean, unified dimensions without artificial bloating
+   -------------------------------------------------------------------------- */
+.collection-page--solution .collection-index a,
+.collection-page--solution .solution-card,
+.collection-page--methodology .collection-index a,
+.collection-page--methodology .solution-card,
+.collection-page--industry .collection-index a,
+.collection-page--industry .solution-card,
+.collection-page--fieldwork .collection-index a,
+.collection-page--fieldwork .solution-card,
+.collection-page--resources .collection-index a,
+.collection-page--resources .solution-card,
+.collection-page--case-study .collection-index a,
+.collection-page--case-study .solution-card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.03) !important;
+  text-decoration: none !important;
+  position: relative !important;
+  grid-column: span 1 !important;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease !important;
+}
+
+/* Remove unwanted legacy pseudo-elements */
+.collection-page--solution .collection-index a::after,
+.collection-page--methodology .collection-index a::after,
+.collection-page--industry .collection-index a::after,
+.collection-page--fieldwork .collection-index a::after,
+.collection-page--resources .collection-index a::after,
+.collection-page--case-study .collection-index a::after {
+  display: none !important;
+}
+
+/* Elevated hover state */
+.collection-page--solution .collection-index a:hover,
+.collection-page--solution .solution-card:hover,
+.collection-page--methodology .collection-index a:hover,
+.collection-page--methodology .solution-card:hover,
+.collection-page--industry .collection-index a:hover,
+.collection-page--industry .solution-card:hover,
+.collection-page--fieldwork .collection-index a:hover,
+.collection-page--fieldwork .solution-card:hover,
+.collection-page--resources .collection-index a:hover,
+.collection-page--resources .solution-card:hover,
+.collection-page--case-study .collection-index a:hover,
+.collection-page--case-study .solution-card:hover {
+  transform: translateY(-5px) !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 16px 24px -4px rgba(15, 23, 42, 0.09), 0 6px 12px -3px rgba(15, 23, 42, 0.04) !important;
+}
+
+/* --------------------------------------------------------------------------
+   CARD MEDIA AREA: Clean photo presentation without overlapping clutter
+   -------------------------------------------------------------------------- */
+.collection-page--solution .solution-card__media,
+.collection-page--methodology .solution-card__media,
+.collection-page--industry .solution-card__media,
+.collection-page--fieldwork .solution-card__media,
+.collection-page--resources .solution-card__media,
+.collection-page--case-study .solution-card__media {
+  position: relative;
+  width: 100%;
+  height: 195px;
+  min-height: 195px;
+  max-height: 195px;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+.collection-page--solution .solution-card__media img,
+.collection-page--solution .collection-index img,
+.collection-page--methodology .solution-card__media img,
+.collection-page--methodology .collection-index img,
+.collection-page--industry .solution-card__media img,
+.collection-page--industry .collection-index img,
+.collection-page--fieldwork .solution-card__media img,
+.collection-page--fieldwork .collection-index img,
+.collection-page--resources .solution-card__media img,
+.collection-page--resources .collection-index img,
+.collection-page--case-study .solution-card__media img,
+.collection-page--case-study .collection-index img {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 195px !important;
+  max-height: 195px !important;
+  object-fit: cover !important;
+  margin: 0 !important;
+  display: block !important;
+  border-radius: 0 !important;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.collection-page--solution .solution-card:hover .solution-card__media img,
+.collection-page--solution .collection-index a:hover img,
+.collection-page--methodology .solution-card:hover .solution-card__media img,
+.collection-page--methodology .collection-index a:hover img,
+.collection-page--industry .solution-card:hover .solution-card__media img,
+.collection-page--industry .collection-index a:hover img,
+.collection-page--fieldwork .solution-card:hover .solution-card__media img,
+.collection-page--fieldwork .collection-index a:hover img,
+.collection-page--resources .solution-card:hover .solution-card__media img,
+.collection-page--resources .collection-index a:hover img,
+.collection-page--case-study .solution-card:hover .solution-card__media img,
+.collection-page--case-study .collection-index a:hover img {
+  transform: scale(1.05) !important;
+}
+
+/* --------------------------------------------------------------------------
+   CARD BODY: Well-proportioned typography and balanced inner margins
+   -------------------------------------------------------------------------- */
+.collection-page--solution .solution-card__body,
+.collection-page--methodology .solution-card__body,
+.collection-page--industry .solution-card__body,
+.collection-page--fieldwork .solution-card__body,
+.collection-page--resources .solution-card__body,
+.collection-page--case-study .solution-card__body {
+  padding: 22px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+/* Title: clamped to 2 lines with fixed min-height for identical row alignment */
+.collection-page--solution .solution-card__title,
+.collection-page--solution .collection-index h2,
+.collection-page--methodology .solution-card__title,
+.collection-page--methodology .collection-index h2,
+.collection-page--industry .solution-card__title,
+.collection-page--industry .collection-index h2,
+.collection-page--fieldwork .solution-card__title,
+.collection-page--fieldwork .collection-index h2,
+.collection-page--resources .solution-card__title,
+.collection-page--resources .collection-index h2,
+.collection-page--case-study .solution-card__title,
+.collection-page--case-study .collection-index h2 {
+  font-size: 19.5px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  line-height: 1.35 !important;
+  letter-spacing: -0.02em !important;
+  margin: 0 0 10px 0 !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  min-height: 52px !important;
+}
+
+/* Description: clamped to 3 lines, clean line-height and comfortable bottom margin */
+.collection-page--solution .solution-card__desc,
+.collection-page--solution .collection-index p,
+.collection-page--methodology .solution-card__desc,
+.collection-page--methodology .collection-index p,
+.collection-page--industry .solution-card__desc,
+.collection-page--industry .collection-index p,
+.collection-page--fieldwork .solution-card__desc,
+.collection-page--fieldwork .collection-index p,
+.collection-page--resources .solution-card__desc,
+.collection-page--resources .collection-index p,
+.collection-page--case-study .solution-card__desc,
+.collection-page--case-study .collection-index p {
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  color: #475569 !important;
+  margin: 0 0 20px 0 !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 3 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  min-height: 66px !important;
+  flex-grow: 1 !important;
+}
+
+/* --------------------------------------------------------------------------
+   CARD FOOTER: Perfectly anchored action row
+   -------------------------------------------------------------------------- */
+.collection-page--solution .solution-card__footer,
+.collection-page--methodology .solution-card__footer,
+.collection-page--industry .solution-card__footer,
+.collection-page--fieldwork .solution-card__footer,
+.collection-page--resources .solution-card__footer,
+.collection-page--case-study .solution-card__footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.collection-page--solution .solution-card__action,
+.collection-page--methodology .solution-card__action,
+.collection-page--industry .solution-card__action,
+.collection-page--fieldwork .solution-card__action,
+.collection-page--resources .solution-card__action,
+.collection-page--case-study .solution-card__action {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1e3a8a;
+  letter-spacing: -0.01em;
+  transition: color 0.2s ease;
+}
+
+.collection-page--solution .solution-card:hover .solution-card__action,
+.collection-page--solution .collection-index a:hover .solution-card__action,
+.collection-page--methodology .solution-card:hover .solution-card__action,
+.collection-page--methodology .collection-index a:hover .solution-card__action,
+.collection-page--industry .solution-card:hover .solution-card__action,
+.collection-page--industry .collection-index a:hover .solution-card__action,
+.collection-page--fieldwork .solution-card:hover .solution-card__action,
+.collection-page--fieldwork .collection-index a:hover .solution-card__action,
+.collection-page--resources .solution-card:hover .solution-card__action,
+.collection-page--resources .collection-index a:hover .solution-card__action,
+.collection-page--case-study .solution-card:hover .solution-card__action,
+.collection-page--case-study .collection-index a:hover .solution-card__action {
+  color: #2563eb;
+}
+
+.collection-page--solution .solution-card__arrow,
+.collection-page--methodology .solution-card__arrow,
+.collection-page--industry .solution-card__arrow,
+.collection-page--fieldwork .solution-card__arrow,
+.collection-page--resources .solution-card__arrow,
+.collection-page--case-study .solution-card__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #1e3a8a;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.collection-page--solution .solution-card__arrow svg,
+.collection-page--solution .collection-index .solution-card__arrow svg,
+.collection-page--methodology .solution-card__arrow svg,
+.collection-page--methodology .collection-index .solution-card__arrow svg,
+.collection-page--industry .solution-card__arrow svg,
+.collection-page--industry .collection-index .solution-card__arrow svg,
+.collection-page--fieldwork .solution-card__arrow svg,
+.collection-page--fieldwork .collection-index .solution-card__arrow svg,
+.collection-page--resources .solution-card__arrow svg,
+.collection-page--resources .collection-index .solution-card__arrow svg,
+.collection-page--case-study .solution-card__arrow svg,
+.collection-page--case-study .collection-index .solution-card__arrow svg {
+  position: static !important;
+  width: 14px !important;
+  height: 14px !important;
+  stroke: currentColor !important;
+  stroke-width: 2.2 !important;
+  fill: none !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+.collection-page--solution .solution-card:hover .solution-card__arrow,
+.collection-page--solution .collection-index a:hover .solution-card__arrow,
+.collection-page--methodology .solution-card:hover .solution-card__arrow,
+.collection-page--methodology .collection-index a:hover .solution-card__arrow,
+.collection-page--industry .solution-card:hover .solution-card__arrow,
+.collection-page--industry .collection-index a:hover .solution-card__arrow,
+.collection-page--fieldwork .solution-card:hover .solution-card__arrow,
+.collection-page--fieldwork .collection-index a:hover .solution-card__arrow,
+.collection-page--resources .solution-card:hover .solution-card__arrow,
+.collection-page--resources .collection-index a:hover .solution-card__arrow,
+.collection-page--case-study .solution-card:hover .solution-card__arrow,
+.collection-page--case-study .collection-index a:hover .solution-card__arrow {
+  background: #1e3a8a;
+  color: #ffffff;
+  border-color: #1e3a8a;
+  transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 1140px) {
+  .collection-page--resources .collection-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 32px 28px !important;
+    max-width: 880px !important;
+  }
+}
+
+@media (max-width: 1040px) {
+  .collection-page--solution .collection-index,
+  .collection-page--methodology .collection-index,
+  .collection-page--industry .collection-index,
+  .collection-page--fieldwork .collection-index,
+  .collection-page--resources .collection-index,
+  .collection-page--case-study .collection-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 28px !important;
+    padding: 48px 0 80px !important;
+  }
+}
+
+@media (max-width: 660px) {
+  .collection-page--solution .collection-index,
+  .collection-page--methodology .collection-index,
+  .collection-page--industry .collection-index,
+  .collection-page--fieldwork .collection-index,
+  .collection-page--resources .collection-index,
+  .collection-page--case-study .collection-index {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+    padding: 32px 0 60px !important;
+    width: calc(100% - 32px) !important;
+  }
+
+  .collection-page--solution .collection-hero,
+  .collection-page--methodology .collection-hero,
+  .collection-page--industry .collection-hero,
+  .collection-page--fieldwork .collection-hero,
+  .collection-page--resources .collection-hero,
+  .collection-page--case-study .collection-hero {
+    padding: 52px 20px 44px;
+  }
+
+  .collection-page--solution .solution-card__title,
+  .collection-page--solution .collection-index h2,
+  .collection-page--methodology .solution-card__title,
+  .collection-page--methodology .collection-index h2,
+  .collection-page--industry .solution-card__title,
+  .collection-page--industry .collection-index h2,
+  .collection-page--fieldwork .solution-card__title,
+  .collection-page--fieldwork .collection-index h2,
+  .collection-page--resources .solution-card__title,
+  .collection-page--resources .collection-index h2,
+  .collection-page--case-study .solution-card__title,
+  .collection-page--case-study .collection-index h2 {
+    min-height: auto !important;
+  }
+
+  .collection-page--solution .solution-card__desc,
+  .collection-page--solution .collection-index p,
+  .collection-page--methodology .solution-card__desc,
+  .collection-page--methodology .collection-index p,
+  .collection-page--industry .solution-card__desc,
+  .collection-page--industry .collection-index p,
+  .collection-page--fieldwork .solution-card__desc,
+  .collection-page--fieldwork .collection-index p,
+  .collection-page--resources .solution-card__desc,
+  .collection-page--resources .collection-index p,
+  .collection-page--case-study .solution-card__desc,
+  .collection-page--case-study .collection-index p {
+    min-height: auto !important;
+  }
+}
