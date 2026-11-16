@@ -25,7 +25,7 @@ export default function SolutionPage({ entry }: { entry: ContentEntry }) {
           </span>
           <h1>{entry.title}</h1>
           <p>{entry.description}</p>
-          <ButtonLink href="/request-proposal">
+          <ButtonLink href="/contact">
             Discuss your research need
           </ButtonLink>
         </div>
@@ -38,13 +38,13 @@ export default function SolutionPage({ entry }: { entry: ContentEntry }) {
             </figcaption>
           </figure>
           <figure>
-            <img src="/images/conversation.jpg" alt="Research conversation" />
+            <img src="/images/conversation.png" alt="Research conversation" />
             <figcaption>
               <span className="annotation">Respondent</span>Human context
             </figcaption>
           </figure>
           <figure>
-            <img src="/images/market-life.jpg" alt="Indian market context" />
+            <img src="/images/solutions/brand-research.png" alt="Retail and consumer market context" />
             <figcaption>
               <span className="annotation">Market signal</span>Behaviour in
               context
@@ -52,6 +52,32 @@ export default function SolutionPage({ entry }: { entry: ContentEntry }) {
           </figure>
         </div>
       </section>
+      {entry.slug === "academic-research" && (
+        <section className="academic-portal-banner" aria-label="Dedicated Academic Research Division">
+          <div className="academic-portal-card">
+            <div className="academic-portal-header">
+              <span className="academic-portal-kicker">Dedicated Academic Division</span>
+              <h2>NexGen Academic Research Portal</h2>
+              <p>
+                NexGen operates a specialized academic research division built specifically for doctoral researchers, university faculty, institutional grants, and scholarly research publications. You can review our dedicated scholarly frameworks, thesis datasets, and university collaboration models directly on our main academic portal.
+              </p>
+            </div>
+            <div className="academic-portal-actions">
+              <a
+                href="https://nexgenacademicresearch.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="academic-portal-btn-primary"
+              >
+                Visit NexGen Academic Research Portal &rarr;
+              </a>
+              <Link to="/contact" className="academic-portal-btn-secondary">
+                Discuss Academic Data Collection
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
       <section className="decision-questions">
         <div>
           <span className="annotation">Research question</span>
@@ -63,9 +89,9 @@ export default function SolutionPage({ entry }: { entry: ContentEntry }) {
           </p>
         </div>
         <div>
-          {entry.questions.map((question, index) => (
+          {entry.questions.map((question, qIdx) => (
             <article key={question}>
-              <span>0{index + 1}</span>
+              <span>{String(qIdx + 1).padStart(2, "0")}</span>
               <h3>{question}</h3>
             </article>
           ))}
@@ -87,7 +113,7 @@ export default function SolutionPage({ entry }: { entry: ContentEntry }) {
       <section className="evidence-composition">
         <figure>
           <img
-            src="/images/group-discussion.jpg"
+            src="/images/group-discussion.png"
             alt="People sharing perspectives in a group setting"
           />
           <figcaption>Context changes what people say, see and do.</figcaption>
@@ -96,14 +122,14 @@ export default function SolutionPage({ entry }: { entry: ContentEntry }) {
           <span className="annotation">Insight</span>
           <h2>Context and measurement work together.</h2>
           <p>
-            Exploratory methods reveal language, motivations and hypotheses.
+            Exploratory methods reveal language, motivations and participant perspectives.
             Structured measurement establishes patterns and priorities.
             Integrated analysis connects both to the decision.
           </p>
           <div className="method-chips">
-            <Link to="/methodologies/qualitative">Qualitative</Link>
-            <Link to="/methodologies/quantitative">Quantitative</Link>
-            <Link to="/methodologies/mixed-methods">Mixed methods</Link>
+            <Link to="/qualitative-research">Qualitative</Link>
+            <Link to="/quantitative-research">Quantitative</Link>
+            <Link to="/mixed-methods-research">Mixed methods</Link>
           </div>
         </div>
       </section>
@@ -118,9 +144,8 @@ export default function SolutionPage({ entry }: { entry: ContentEntry }) {
             "Audience and behaviour understanding",
             "Opportunity and barrier identification",
             "Implications for strategy and execution",
-          ].map((item, index) => (
+          ].map((item) => (
             <article key={item}>
-              <span>0{index + 1}</span>
               <p>{item}</p>
             </article>
           ))}
