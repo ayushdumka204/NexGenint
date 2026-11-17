@@ -19,14 +19,14 @@ export default function AcademicPage({ entry }: { entry: ContentEntry }) {
           <span className="eyebrow">{entry.eyebrow}</span>
           <h1>{entry.title}</h1>
           <p>{entry.description}</p>
-          <ButtonLink href="/request-proposal">
+          <ButtonLink href="/contact">
             Discuss your academic research
           </ButtonLink>
         </div>
         <img src={entry.image} alt="Academic research environment" />
       </section>
       <section className="academic-principle">
-        <span>Principle 01</span>
+        <span>Principle</span>
         <blockquote>
           “The research belongs to the researcher. Our role is to make the
           evidence robust, ethical and execution-ready.”
@@ -36,7 +36,7 @@ export default function AcademicPage({ entry }: { entry: ContentEntry }) {
         <JourneyMap items={entry.journey} />
       </section>
       <CapabilityBand
-        title="Academic research support"
+        title="Academic research"
         items={entry.capabilities}
       />
       <RelatedContent entry={entry} />
