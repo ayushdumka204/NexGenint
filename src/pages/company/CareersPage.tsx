@@ -1,4 +1,5 @@
-import { useEffect } from "react"
+import { useEffect, ReactNode } from "react"
+import { Link } from "react-router"
 import ResearchForm from "@/components/forms/ResearchForm"
 import PageCTA from "@/components/content/PageCTA"
 import { setPageMetadata } from "@/lib/seo"
@@ -7,9 +8,10 @@ export default function CareersPage() {
   useEffect(
     () =>
       setPageMetadata(
-        "Careers",
-        "Explore future career opportunities in research, fieldwork, data and operations at NexGen.",
+        "Careers in Market Research & Field Operations | NexGen",
+        "Join NexGen Market Research across qualitative moderation, quantitative analysis, survey programming, and PAN-India field operations.",
         "/company/careers",
+        "market research jobs India, careers at NexGen, qualitative researcher jobs, fieldwork operations careers"
       ),
     [],
   )
@@ -20,42 +22,68 @@ export default function CareersPage() {
           <span className="eyebrow">Careers at NexGen</span>
           <h1>Build better research. Build better decisions.</h1>
           <p>
-            Join work that connects people, markets and evidence—and helps
-            organisations understand what to do next.
+            Join work that connects people, markets and evidence through nationwide{" "}
+            <Link to="/data-collection-services" className="inline-keyword-link">
+              data collection services
+            </Link>{" "}
+            and advanced research analytics—helping organisations understand what to do next.
           </p>
-          <a href="#career-application" className="button button--light">
+          <Link to="/contact" className="button button--light">
             Submit your profile
-          </a>
+          </Link>
         </div>
         <div className="career-collage">
           <img
-            src="/images/workshop.jpg"
+            src="/images/research/workshop.jpg"
             alt="People collaborating in a workshop"
           />
-          <img src="/images/academic.jpg" alt="Learning and research" />
+          <img src="/images/academic.png" alt="Learning and research" />
         </div>
       </section>
       <section className="career-pillars">
         {[
-          [
-            "Why join NexGen",
-            "Work across research questions, audiences, methodologies and real market contexts.",
-          ],
-          [
-            "What you may work on",
-            "Consumer, healthcare, B2B, social, academic, fieldwork and data assignments.",
-          ],
-          [
-            "Who we look for",
-            "Curious, disciplined people who value evidence, communication and responsible execution.",
-          ],
-          [
-            "How you can grow",
-            "Learn through exposure to projects, methods, field realities and experienced leadership.",
-          ],
-        ].map(([title, body], index) => (
+          {
+            title: "Why join NexGen",
+            body: (
+              <>
+                Work across high-impact research questions, audiences, and methodologies. Learn more{" "}
+                <Link to="/company/about" className="inline-keyword-link">
+                  about NexGen Market Research
+                </Link>{" "}
+                and our mission.
+              </>
+            ),
+          },
+          {
+            title: "What you may work on",
+            body: (
+              <>
+                Assignments span{" "}
+                <Link to="/healthcare-market-research" className="inline-keyword-link">
+                  healthcare research
+                </Link>
+                , consumer insights, social studies, and nationwide survey operations.
+              </>
+            ),
+          },
+          {
+            title: "Who we look for",
+            body: "Curious, disciplined people who value evidence, communication and responsible execution.",
+          },
+          {
+            title: "How you can grow",
+            body: (
+              <>
+                Learn through exposure to complex{" "}
+                <Link to="/b2b-market-research" className="inline-keyword-link">
+                  B2B market research
+                </Link>{" "}
+                projects, field realities, and experienced leadership.
+              </>
+            ),
+          },
+        ].map(({ title, body }) => (
           <article key={title}>
-            <span>0{index + 1}</span>
             <h2>{title}</h2>
             <p>{body}</p>
           </article>
@@ -84,7 +112,7 @@ export default function CareersPage() {
         eyebrow="People + growth"
         title="Good research begins with thoughtful people."
         action="Submit your application"
-        href="/company/careers#career-application"
+        href="/contact"
       />
     </main>
   )
