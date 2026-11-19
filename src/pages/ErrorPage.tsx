@@ -5,7 +5,7 @@ export default function ErrorPage() {
   const error = useRouteError()
   console.error(error)
   return (
-    <main className="not-found">
+    <main className="not-found fixed inset-0 z-[200]">
       <span className="eyebrow">
         Something interrupted the research journey
       </span>
