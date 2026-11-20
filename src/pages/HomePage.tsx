@@ -19,9 +19,10 @@ export default function HomePage() {
   useEffect(
     () =>
       setPageMetadata(
-        "Market Research Services in India",
-        "NexGen provides qualitative and quantitative market research, consumer insights, PAN-India fieldwork and academic research support in India and international markets.",
+        "Market Research Company in Delhi, India | Customer Research",
+        "NexGen is a leading market research company delivering consumer insights and data-driven strategies for B2B/B2C growth, feasibility studies, and surveys.",
         "/",
+        "market research company in Delhi, India, customer research, consumer insights, B2B market research, B2C market research, feasibility studies, market research surveys, NexGen Market Research"
       ),
     [],
   )
