@@ -5,28 +5,28 @@ const questions = [
     question: "What does NexGen research?",
     answer:
       "NexGen provides integrated market research, consumer insights and data intelligence. Its solutions include consumer, brand, communication, product, market assessment and customer experience research.",
-    path: "/solutions",
+    path: "/market-research-solutions-provider",
     action: "Explore research solutions",
   },
   {
     question: "Which research methodology should I choose?",
     answer:
       "Start with the decision you need to make. Qualitative research explores motivations and experiences; quantitative research measures patterns. Mixed methods connect depth and scale, while secondary research adds existing evidence.",
-    path: "/methodologies",
+    path: "/research-methodologies",
     action: "Compare research methodologies",
   },
   {
-    question: "Does NexGen provide fieldwork and academic research support?",
+    question: "Does NexGen provide fieldwork and academic research?",
     answer:
       "NexGen supports respondent recruitment, data collection, fieldwork monitoring, data validation and processing. Academic research services provide professional data and execution support for research requirements.",
-    path: "/academic-research",
-    action: "Explore academic research support",
+    path: "https://nexgenacademicresearch.com/",
+    action: "Explore academic research",
   },
   {
     question: "How can I start a research project?",
     answer:
       "Share your business question, target audience, geography and research requirements with NexGen. Use the proposal form or contact the team to discuss an appropriate research approach.",
-    path: "/request-proposal",
+    path: "/contact",
     action: "Request a research proposal",
   },
 ]
@@ -62,9 +62,15 @@ export default function ResearchQuestions() {
             </summary>
             <div>
               <p>{item.answer}</p>
-              <Link to={item.path}>
-                {item.action} <span aria-hidden="true">→</span>
-              </Link>
+              {item.path.startsWith("http") ? (
+                <a href={item.path}>
+                  {item.action} <span aria-hidden="true">→</span>
+                </a>
+              ) : (
+                <Link to={item.path}>
+                  {item.action} <span aria-hidden="true">→</span>
+                </Link>
+              )}
             </div>
           </details>
         ))}
