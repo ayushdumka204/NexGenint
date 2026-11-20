@@ -11,7 +11,7 @@ export default function PageCTA({
   eyebrow = "Begin with a business question",
   title = "Your next business decision deserves better evidence.",
   action = "Request a research proposal",
-  href = "/request-proposal",
+  href = "/contact",
 }: PageCTAProps) {
   return (
     <section className="final-cta">
