@@ -20,10 +20,13 @@ export default function HomeHero() {
           End-to-end research solutions across India and international markets.
         </p>
         <div className="button-row">
-          <ButtonLink href="/request-proposal" variant="light">
+          <ButtonLink href="/contact" variant="light">
             Start a research project
           </ButtonLink>
-          <ButtonLink href="/solutions" variant="secondary">
+          <ButtonLink
+            href="/market-research-solutions-provider"
+            variant="secondary"
+          >
             Explore our capabilities
           </ButtonLink>
         </div>
@@ -31,7 +34,7 @@ export default function HomeHero() {
       <div className="hero-intelligence">
         <figure className="aspect-[6/5] overflow-hidden rounded-md border border-white/20 bg-neutral-100 max-sm:aspect-[4/3]">
           <img
-            src="/images/research-document-review.jpg"
+            src="/images/research-document.jpg"
             alt="Two people reviewing printed documents together at a table"
             width={1200}
             height={800}
@@ -42,9 +45,8 @@ export default function HomeHero() {
       </div>
       <div className="hero-sequence" aria-label="Research to growth sequence">
         {["Research", "Understanding", "Insight", "Decision", "Growth"].map(
-          (step, index) => (
+          (step) => (
             <span key={step}>
-              <b>0{index + 1}</b>
               {step}
             </span>
           ),
