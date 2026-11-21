@@ -21,6 +21,21 @@ declare global {
 const languages = [
   ["en", "English", "English"],
   ["hi", "Hindi", "हिन्दी"],
+  ["ja", "Japanese", "日本語"],
+  ["fr", "French", "Français"],
+  ["de", "German", "Deutsch"],
+  ["es", "Spanish", "Español"],
+  ["it", "Italian", "Italiano"],
+  ["pt", "Portuguese", "Português"],
+  ["ar", "Arabic", "العربية"],
+  ["zh-CN", "Chinese", "简体中文"],
+  ["ko", "Korean", "한국어"],
+  ["ru", "Russian", "Русский"],
+  ["nl", "Dutch", "Nederlands"],
+  ["tr", "Turkish", "Türkçe"],
+  ["id", "Indonesian", "Bahasa Indonesia"],
+  ["vi", "Vietnamese", "Tiếng Việt"],
+  ["th", "Thai", "ไทย"],
   ["bn", "Bengali", "বাংলা"],
   ["ta", "Tamil", "தமிழ்"],
   ["te", "Telugu", "తెలుగు"],
@@ -30,21 +45,6 @@ const languages = [
   ["ml", "Malayalam", "മലയാളം"],
   ["pa", "Punjabi", "ਪੰਜਾਬੀ"],
   ["ur", "Urdu", "اردو"],
-  ["fr", "French", "Français"],
-  ["de", "German", "Deutsch"],
-  ["es", "Spanish", "Español"],
-  ["it", "Italian", "Italiano"],
-  ["pt", "Portuguese", "Português"],
-  ["ar", "Arabic", "العربية"],
-  ["zh-CN", "Chinese", "简体中文"],
-  ["ja", "Japanese", "日本語"],
-  ["ko", "Korean", "한국어"],
-  ["ru", "Russian", "Русский"],
-  ["nl", "Dutch", "Nederlands"],
-  ["tr", "Turkish", "Türkçe"],
-  ["id", "Indonesian", "Bahasa Indonesia"],
-  ["vi", "Vietnamese", "Tiếng Việt"],
-  ["th", "Thai", "ไทย"],
 ] as const
 
 export default function LanguageSelector({
@@ -88,20 +88,45 @@ export default function LanguageSelector({
       document.body.appendChild(script)
     }
 
-    const close = (event: MouseEvent) => {
+    const close = (event: MouseEvent | PointerEvent | TouchEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false)
     }
     document.addEventListener("mousedown", close)
-    const sync = () =>
-      setSelected(document.documentElement.dataset.language || "en")
+    document.addEventListener("pointerdown", close)
+    document.addEventListener("touchstart", close)
+    const sync = () => {
+      const match = document.cookie.match(/(?:^|;\s*)googtrans=\/en\/([a-zA-Z-]+)/)
+      const cookieLang = match ? match[1] : null
+      setSelected(cookieLang || document.documentElement.dataset.language || "en")
+    }
     const escape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false)
     }
     sync()
     window.addEventListener("nexgen-language", sync)
     document.addEventListener("keydown", escape)
+
+    // MutationObserver to prevent Google Translate from adding inline top: 40px to body or showing banner frame
+    const observer = new MutationObserver(() => {
+      if (document.body.style.top && document.body.style.top !== "0px") {
+        document.body.style.top = "0px"
+      }
+      const banner = document.querySelector<HTMLElement>(".goog-te-banner-frame")
+      if (banner && banner.style.display !== "none") {
+        banner.style.display = "none"
+      }
+    })
+    observer.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["style"],
+      childList: true,
+    })
+
     return () => {
+      observer.disconnect()
       document.removeEventListener("mousedown", close)
+      document.removeEventListener("pointerdown", close)
+      document.removeEventListener("touchstart", close)
       document.removeEventListener("keydown", escape)
       window.removeEventListener("nexgen-language", sync)
       if (retryRef.current) clearInterval(retryRef.current)
@@ -116,10 +141,28 @@ export default function LanguageSelector({
       const googleSelect =
         document.querySelector<HTMLSelectElement>(".goog-te-combo")
       if (!googleSelect) return false
-      googleSelect.value = code
+      if (code === "en") {
+        const hasEn = Array.from(googleSelect.options).some(
+          (opt) => opt.value === "en",
+        )
+        googleSelect.value = hasEn ? "en" : ""
+      } else {
+        googleSelect.value = code
+      }
       googleSelect.dispatchEvent(new Event("change", { bubbles: true }))
       document.documentElement.dataset.language = code
+
+      // Persist language via googtrans cookie so translation stays seamless across pages
+      document.cookie = `googtrans=/en/${code}; path=/;`
+      const hostname = window.location.hostname
+      if (hostname && hostname !== "localhost") {
+        document.cookie = `googtrans=/en/${code}; path=/; domain=.${hostname};`
+      }
+
       window.dispatchEvent(new Event("nexgen-language"))
+      if (document.body.style.top && document.body.style.top !== "0px") {
+        document.body.style.top = "0px"
+      }
       return true
     }
     if (apply()) return
@@ -143,6 +186,7 @@ export default function LanguageSelector({
       ref={rootRef}
     >
       <button
+        type="button"
         className="language-trigger"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
@@ -182,18 +226,24 @@ export default function LanguageSelector({
           role="listbox"
           aria-label="Select language"
         >
-          <strong>Select language</strong>
-          <div>
+          <strong className="language-heading">Select language</strong>
+          <div className="language-list">
             {languages.map(([code, label, native]) => (
               <button
                 key={code}
+                type="button"
                 role="option"
+                className={`language-item ${selected === code ? "selected active" : ""}`}
                 aria-selected={selected === code}
                 onClick={() => selectLanguage(code)}
               >
-                <span>{label}</span>
-                <small>{native}</small>
-                {selected === code && <b>✓</b>}
+                <span className="language-name">{label}</span>
+                <small className="language-native">{native}</small>
+                {selected === code && (
+                  <b className="language-check" aria-hidden="true">
+                    ✓
+                  </b>
+                )}
               </button>
             ))}
           </div>
