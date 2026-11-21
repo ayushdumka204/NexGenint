@@ -5,6 +5,9 @@ import { navigation } from "@/data/navigation"
 import LanguageSelector from "@/components/ui/LanguageSelector"
 import { ArrowIcon, MenuIcon, PlusIcon } from "@/components/ui/Icons"
 
+const isExternal = (url: string) =>
+  url.startsWith("http://") || url.startsWith("https://")
+
 export default function Header() {
   const [active, setActive] = useState<string | null>(null)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -13,20 +16,38 @@ export default function Header() {
   const headerRef = useRef<HTMLElement>(null)
   const mobileToggleRef = useRef<HTMLButtonElement>(null)
 
+  const enterTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const leaveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
   const activeGroup = navigation.find(
     (group) => group.label === active
   )
 
-  useEffect(() => {
+  const clearTimeouts = () => {
+    if (enterTimeoutRef.current) {
+      clearTimeout(enterTimeoutRef.current)
+      enterTimeoutRef.current = null
+    }
+    if (leaveTimeoutRef.current) {
+      clearTimeout(leaveTimeoutRef.current)
+      leaveTimeoutRef.current = null
+    }
+  }
+
+  const closeMenus = () => {
+    clearTimeouts()
     setActive(null)
     setMobileOpen(false)
+  }
+
+  useEffect(() => {
+    closeMenus()
   }, [location.pathname])
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setActive(null)
-        setMobileOpen(false)
+        closeMenus()
       }
     }
 
@@ -34,8 +55,7 @@ export default function Header() {
       const target = event.target as Node
 
       if (!headerRef.current?.contains(target)) {
-        setActive(null)
-        setMobileOpen(false)
+        closeMenus()
       }
     }
 
@@ -45,35 +65,89 @@ export default function Header() {
     return () => {
       window.removeEventListener("keydown", handleKeyDown)
       document.removeEventListener("pointerdown", handleOutsideClick)
+      clearTimeouts()
     }
   }, [])
 
-  const closeMenus = () => {
-    setActive(null)
-    setMobileOpen(false)
+  const handleNavItemEnter = (label: string) => {
+    if (leaveTimeoutRef.current) {
+      clearTimeout(leaveTimeoutRef.current)
+      leaveTimeoutRef.current = null
+    }
+
+    if (active === label) {
+      if (enterTimeoutRef.current) {
+        clearTimeout(enterTimeoutRef.current)
+        enterTimeoutRef.current = null
+      }
+      return
+    }
+
+    if (enterTimeoutRef.current) {
+      clearTimeout(enterTimeoutRef.current)
+    }
+
+    // 160ms switch delay if a menu is already open (prevents accidental triggers during diagonal transit);
+    // 120ms open delay if no menu is open (prevents accidental opens when sweeping cursor across the header).
+    const delay = active !== null ? 160 : 120
+    enterTimeoutRef.current = setTimeout(() => {
+      setActive(label)
+      enterTimeoutRef.current = null
+    }, delay)
+  }
+
+  const handleNavItemLeave = () => {
+    if (enterTimeoutRef.current) {
+      clearTimeout(enterTimeoutRef.current)
+      enterTimeoutRef.current = null
+    }
+  }
+
+  const handleMegaMenuEnter = () => {
+    clearTimeouts()
+  }
+
+  const handleHeaderLeave = () => {
+    if (enterTimeoutRef.current) {
+      clearTimeout(enterTimeoutRef.current)
+      enterTimeoutRef.current = null
+    }
+
+    if (leaveTimeoutRef.current) {
+      clearTimeout(leaveTimeoutRef.current)
+    }
+
+    leaveTimeoutRef.current = setTimeout(() => {
+      setActive(null)
+      leaveTimeoutRef.current = null
+    }, 180)
+  }
+
+  const handleNonMenuItemEnter = () => {
+    if (enterTimeoutRef.current) {
+      clearTimeout(enterTimeoutRef.current)
+      enterTimeoutRef.current = null
+    }
+
+    if (active !== null) {
+      if (leaveTimeoutRef.current) {
+        clearTimeout(leaveTimeoutRef.current)
+      }
+      leaveTimeoutRef.current = setTimeout(() => {
+        setActive(null)
+        leaveTimeoutRef.current = null
+      }, 150)
+    }
+  }
+
+  const handleNavItemClick = (label: string) => {
+    clearTimeouts()
+    setActive(label)
   }
 
   return (
     <>
       <style>{`
-
-        /* =========================================
-           GLOBAL CUSTOM CURSOR VISIBILITY
-        ========================================= */
-
-        .custom-cursor,
-        .cursor,
-        .cursor-dot,
-        .cursor-outline,
-        .cursor-follower,
-        .cursor-inner,
-        .cursor-outer,
-        #custom-cursor,
-        [data-custom-cursor] {
-          position: fixed !important;
-          z-index: 2147483647 !important;
-          pointer-events: none !important;
-        }
 
         /* =========================================
            HEADER
@@ -134,23 +208,23 @@ export default function Header() {
           height: 90px;
           align-items: center;
           justify-content: center;
-          gap: clamp(13px, 1.55vw, 23px);
+          gap: clamp(12px, 1.2vw, 18px);
         }
 
         .nx-nav-item {
           position: relative;
-          height: 100%;
+          height: auto;
           display: inline-flex;
           flex-shrink: 0;
           align-items: center;
           justify-content: center;
-          padding: 0;
+          padding: 6px 2px;
           border: none;
           background: transparent;
-          color: #172b43;
-          font-size: 14px;
-          font-weight: 500;
-          letter-spacing: -.15px;
+          color: #1e293b;
+          font-size: 14.5px;
+          font-weight: 550;
+          letter-spacing: -.01em;
           white-space: nowrap;
           text-decoration: none;
           cursor: pointer;
@@ -166,10 +240,11 @@ export default function Header() {
         .nx-nav-item::after {
           content: "";
           position: absolute;
-          bottom: 16px;
+          bottom: -4px;
           left: 0;
           width: 100%;
           height: 2px;
+          border-radius: 2px;
           background: #0757ad;
           transform: scaleX(0);
           transform-origin: left;
@@ -180,6 +255,15 @@ export default function Header() {
         .nx-nav-item.active::after,
         .nx-nav-item.current::after {
           transform: scaleX(1);
+        }
+
+        /* When a mega menu is active, suppress the hover and current underlines on inactive nav items */
+        .nx-nav.has-active .nx-nav-item:not(.active)::after {
+          transform: scaleX(0) !important;
+        }
+
+        .nx-nav.has-active .nx-nav-item:not(.active) {
+          color: #64748b;
         }
 
         /* ACTIONS */
@@ -201,11 +285,6 @@ export default function Header() {
           position: relative;
         }
 
-
-/* =========================================
-   NEXGEN LANGUAGE SELECTOR
-   COMPACT OVAL + DROPDOWN DESIGN
-========================================= */
 
 /* MAIN LANGUAGE BUTTON */
 
@@ -272,32 +351,40 @@ export default function Header() {
   flex-shrink: 0 !important;
 }
 
-/* DROPDOWN PANEL */
+/* DROPDOWN PANEL (DESKTOP DEFAULT) */
 
 .nx-language .language-menu {
+  position: absolute !important;
+  top: calc(100% + 12px) !important;
+  right: 0 !important;
+  left: auto !important;
+  bottom: auto !important;
+
   width: 310px !important;
   min-width: 310px !important;
+  max-width: 310px !important;
 
   background: #ffffff !important;
+  border: 1px solid #dce3e9 !important;
   border-top: 3px solid #00b140 !important;
-  border-radius: 0 !important;
+  border-radius: 6px !important;
 
-  padding: 16px 12px 10px !important;
-
-  box-shadow: 0 15px 35px rgba(23,43,67,0.14) !important;
-
+  padding: 12px 10px 10px !important;
+  box-shadow: 0 18px 45px rgba(23,43,67,0.16) !important;
   z-index: 1500 !important;
 }
 
 /* DROPDOWN HEADING */
 
+.nx-language .language-menu strong,
 .nx-language .language-menu h3,
 .nx-language .language-menu .language-heading {
-  padding: 8px 10px 12px !important;
+  padding: 8px 10px 10px !important;
   margin: 0 !important;
+  display: block !important;
 
   color: #30343b !important;
-  font-size: 10px !important;
+  font-size: 11px !important;
   font-weight: 700 !important;
   letter-spacing: 1.5px !important;
   text-transform: uppercase !important;
@@ -307,6 +394,7 @@ export default function Header() {
 
 /* LANGUAGE LIST */
 
+.nx-language .language-menu > div,
 .nx-language .language-list {
   display: block !important;
   width: 100% !important;
@@ -314,6 +402,7 @@ export default function Header() {
   max-height: 355px !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
 
   scrollbar-width: thin;
   scrollbar-color: #999999 transparent;
@@ -321,13 +410,14 @@ export default function Header() {
 
 /* INDIVIDUAL LANGUAGE ROW */
 
+.nx-language .language-menu button,
 .nx-language .language-option,
 .nx-language .language-item {
   width: 100% !important;
   min-height: 41px !important;
 
   display: grid !important;
-  grid-template-columns: 1fr 1fr 18px !important;
+  grid-template-columns: 1fr 1fr 22px !important;
   align-items: center !important;
 
   gap: 8px !important;
@@ -335,7 +425,7 @@ export default function Header() {
   margin: 0 !important;
 
   border: 0 !important;
-  border-bottom: 1px solid #dce3e9 !important;
+  border-bottom: 1px solid #eef2f5 !important;
   border-radius: 0 !important;
 
   background: #ffffff !important;
@@ -343,26 +433,44 @@ export default function Header() {
 
   text-align: left !important;
   cursor: pointer !important;
+  transition: background 0.15s ease !important;
+}
+
+.nx-language .language-menu button:last-child,
+.nx-language .language-item:last-child {
+  border-bottom: 0 !important;
 }
 
 /* LANGUAGE NAME */
 
+.nx-language .language-menu button span,
 .nx-language .language-option span:first-child,
-.nx-language .language-item span:first-child {
-  font-size: 14px !important;
+.nx-language .language-item span:first-child,
+.nx-language .language-item .language-name {
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
   color: #172b43 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
 }
 
 /* NATIVE LANGUAGE NAME */
 
+.nx-language .language-menu button small,
 .nx-language .language-option span:nth-child(2),
-.nx-language .language-item span:nth-child(2) {
+.nx-language .language-item span:nth-child(2),
+.nx-language .language-item .language-native {
   font-size: 13px !important;
   color: #64748b !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
 }
 
 /* LANGUAGE HOVER */
 
+.nx-language .language-menu button:hover,
 .nx-language .language-option:hover,
 .nx-language .language-item:hover {
   background: #f1f5f3 !important;
@@ -370,6 +478,7 @@ export default function Header() {
 
 /* SELECTED LANGUAGE */
 
+.nx-language .language-menu button[aria-selected="true"],
 .nx-language .language-option.active,
 .nx-language .language-option.selected,
 .nx-language .language-item.active,
@@ -379,35 +488,78 @@ export default function Header() {
 
 /* SELECTED CHECK ICON */
 
+.nx-language .language-menu button b,
+.nx-language .language-menu button .language-check,
 .nx-language .language-option svg,
 .nx-language .language-item svg {
-  width: 17px !important;
-  height: 17px !important;
-
+  font-size: 15px !important;
+  font-weight: 700 !important;
   color: #00b140 !important;
   stroke: #00b140 !important;
+  text-align: right !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
 }
 
-/* MOBILE */
+/* MOBILE RESPONSIVE BEHAVIOR */
+
+@media (max-width: 768px) {
+  .nx-header {
+    position: sticky !important;
+  }
+
+  .nx-actions {
+    position: static !important;
+  }
+
+  .nx-language {
+    position: static !important;
+  }
+
+  .nx-language .language-selector {
+    position: static !important;
+  }
+
+  .nx-language .language-menu {
+    position: absolute !important;
+    top: calc(100% + 6px) !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: auto !important;
+
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 360px !important;
+    margin: 0 auto !important;
+
+    border-radius: 8px !important;
+    border: 1px solid #dce3e9 !important;
+    border-top: 3px solid #00b140 !important;
+    box-shadow: 0 16px 45px rgba(24,10,54,0.22), 0 2px 8px rgba(0,0,0,0.08) !important;
+    padding: 12px 10px 10px !important;
+  }
+
+  .nx-language .language-menu > div,
+  .nx-language .language-list {
+    max-height: min(350px, calc(100dvh - 170px)) !important;
+  }
+}
 
 @media (max-width: 600px) {
   .nx-language .language-selector__trigger,
   .nx-language .language-trigger {
-    width: 58px !important;
+    width: 62px !important;
     min-width: 58px !important;
-    max-width: 58px !important;
+    max-width: 64px !important;
     height: 34px !important;
+    padding: 0 6px !important;
   }
 
   .nx-language .language-selector__trigger svg:first-child,
   .nx-language .language-trigger svg:first-child {
-    width: 16px !important;
-    height: 16px !important;
-  }
-
-  .nx-language .language-menu {
-    width: min(310px, calc(100vw - 32px)) !important;
-    min-width: min(310px, calc(100vw - 32px)) !important;
+    width: 15px !important;
+    height: 15px !important;
   }
 }
 
@@ -420,18 +572,20 @@ export default function Header() {
           flex-shrink: 0;
           align-items: center;
           justify-content: center;
-          gap: 15px;
-          padding: 0 20px;
+          gap: 10px;
+          padding: 0 22px;
           border: 1px solid #35106b;
           border-radius: 999px;
           background: #35106b;
           color: #fff !important;
-          font-size: 11px;
-          font-weight: 600;
+          font-size: 13px;
+          font-weight: 700;
+          letter-spacing: 0.01em;
           white-space: nowrap;
           text-decoration: none;
           cursor: pointer;
           transition: all .25s ease;
+          box-shadow: 0 2px 8px rgba(53, 16, 107, 0.15);
         }
 
         .nx-proposal:hover {
@@ -472,8 +626,8 @@ export default function Header() {
           padding: 29px 25px;
           border: 1px solid #dce3e9;
           border-top: 0;
-          background: #fbfcfa;
-          box-shadow: 0 20px 45px rgba(23,43,67,.09);
+          background: #ffffff;
+          box-shadow: 0 20px 45px rgba(15,23,42,.12);
         }
 
         .nx-mega-intro {
@@ -493,9 +647,9 @@ export default function Header() {
 
         .nx-mega-intro h3 {
           margin: 22px 0 0;
-          color: #172b43;
+          color: #1e293b;
           font-size: 25px;
-          font-weight: 500;
+          font-weight: 600;
           line-height: 1.35;
           letter-spacing: -.6px;
         }
@@ -503,8 +657,9 @@ export default function Header() {
         .nx-mega-intro p {
           max-width: 205px;
           margin: 20px 0 0;
-          color: #64748b;
+          color: #475569;
           font-size: 13px;
+          font-weight: 500;
           line-height: 1.9;
         }
 
@@ -516,23 +671,25 @@ export default function Header() {
         }
 
         .nx-mega-link {
-          min-height: 51px;
+          min-height: 52px;
           display: flex;
           align-items: center;
           justify-content: space-between;
           gap: 12px;
-          padding: 0 5px;
+          padding: 0 8px 0 5px;
           border-bottom: 1px solid #cbd8e3;
-          color: #243950;
+          color: #334155;
           font-size: 13px;
-          font-weight: 500;
+          font-weight: 550;
           text-decoration: none;
           cursor: pointer;
-          transition: color .2s ease;
+          transition: color .2s ease, background-color .2s ease, border-color .2s ease;
         }
 
         .nx-mega-link:hover {
           color: #0757ad;
+          background: #f8fafc;
+          border-color: #b8c8d8;
         }
 
         .nx-mega-link svg {
@@ -631,6 +788,16 @@ export default function Header() {
           text-decoration: none;
         }
 
+        .nx-mobile-home {
+          display: block;
+          padding: 16px 0;
+          border-bottom: 1px solid #e1e7eb;
+          color: #172b43;
+          font-size: 14px;
+          font-weight: 600;
+          text-decoration: none;
+        }
+
         .nx-mobile-proposal {
           display: flex;
           min-height: 44px;
@@ -651,7 +818,7 @@ export default function Header() {
 
         /* RESPONSIVE */
 
-        @media (max-width: 1200px) {
+        @media (max-width: 1240px) {
           .nx-header-inner {
             grid-template-columns: 145px minmax(0,1fr) auto;
             gap: 10px;
@@ -722,7 +889,7 @@ export default function Header() {
       <header
         ref={headerRef}
         className="nx-header"
-        onMouseLeave={() => setActive(null)}
+        onMouseLeave={handleHeaderLeave}
       >
         <div className="nx-header-inner">
 
@@ -731,6 +898,7 @@ export default function Header() {
             to="/"
             className="nx-brand"
             aria-label="NexGen home"
+            onMouseEnter={handleNonMenuItemEnter}
             onClick={closeMenus}
           >
             <img
@@ -740,10 +908,26 @@ export default function Header() {
           </Link>
 
           {/* DESKTOP NAVIGATION */}
-          <nav className="nx-nav" aria-label="Primary navigation">
+          <nav className={`nx-nav${active ? " has-active" : ""}`} aria-label="Primary navigation">
+            <Link
+              to="/"
+              className={`nx-nav-item${location.pathname === "/" ? " current" : ""}`}
+              onMouseEnter={handleNonMenuItemEnter}
+              onFocus={() => {
+                clearTimeouts()
+                setActive(null)
+              }}
+              onClick={closeMenus}
+              aria-current={location.pathname === "/" ? "page" : undefined}
+            >
+              Home
+            </Link>
+
             {navigation.map((group) => {
               const isActive = active === group.label
-              const isCurrent = location.pathname.startsWith(group.path)
+              const isCurrent =
+                group.path.startsWith("/") &&
+                location.pathname.startsWith(group.path)
 
               return (
                 <button
@@ -752,13 +936,17 @@ export default function Header() {
                   className={`nx-nav-item${isActive ? " active" : ""}${
                     isCurrent ? " current" : ""
                   }`}
-                  onMouseEnter={() => setActive(group.label)}
-                  onFocus={() => setActive(group.label)}
-                  onClick={() =>
-                    setActive((current) =>
-                      current === group.label ? null : group.label
-                    )
-                  }
+                  onMouseEnter={() => handleNavItemEnter(group.label)}
+                  onMouseLeave={handleNavItemLeave}
+                  onFocus={() => {
+                    clearTimeouts()
+                    setActive(group.label)
+                  }}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    e.stopPropagation()
+                    handleNavItemClick(group.label)
+                  }}
                   aria-expanded={isActive}
                   aria-controls={isActive ? "nx-mega-menu" : undefined}
                 >
@@ -772,8 +960,12 @@ export default function Header() {
               className={`nx-nav-item${
                 location.pathname === "/contact" ? " current" : ""
               }`}
-              onMouseEnter={() => setActive(null)}
-              onFocus={() => setActive(null)}
+              onMouseEnter={handleNonMenuItemEnter}
+              onFocus={() => {
+                clearTimeouts()
+                setActive(null)
+              }}
+              onClick={closeMenus}
               aria-current={
                 location.pathname === "/contact" ? "page" : undefined
               }
@@ -785,8 +977,11 @@ export default function Header() {
           {/* RIGHT ACTIONS */}
           <div
             className="nx-actions"
-            onMouseEnter={() => setActive(null)}
-            onFocusCapture={() => setActive(null)}
+            onMouseEnter={handleNonMenuItemEnter}
+            onFocusCapture={() => {
+              clearTimeouts()
+              setActive(null)
+            }}
           >
             <div className="nx-language">
               <LanguageSelector
@@ -796,11 +991,11 @@ export default function Header() {
             </div>
 
             <Link
-              to="/request-proposal"
+              to="/contact"
               className="nx-proposal"
               onClick={closeMenus}
             >
-              Request a Proposal
+              Request Call Back
 
               <svg
                 viewBox="0 0 24 24"
@@ -835,16 +1030,27 @@ export default function Header() {
           <div
             id="nx-mega-menu"
             className="nx-mega"
-            onMouseEnter={() => setActive(activeGroup.label)}
+            onMouseEnter={handleMegaMenuEnter}
+            onMouseMove={handleMegaMenuEnter}
           >
             <div className="nx-mega-intro">
-              <Link
-                to={activeGroup.path}
-                className="nx-mega-eyebrow"
-                onClick={closeMenus}
-              >
-                Explore {activeGroup.label}
-              </Link>
+              {isExternal(activeGroup.path) ? (
+                <a
+                  href={activeGroup.path}
+                  className="nx-mega-eyebrow"
+                  onClick={closeMenus}
+                >
+                  Explore {activeGroup.label}
+                </a>
+              ) : (
+                <Link
+                  to={activeGroup.path}
+                  className="nx-mega-eyebrow"
+                  onClick={closeMenus}
+                >
+                  Explore {activeGroup.label}
+                </Link>
+              )}
 
               <h3>
                 {activeGroup.label === "Solutions" ? (
@@ -880,17 +1086,29 @@ export default function Header() {
 
             {/* CLICKABLE MENU LINKS */}
             <div className="nx-mega-links">
-              {activeGroup.items.map((item) => (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  className="nx-mega-link"
-                  onClick={closeMenus}
-                >
-                  <span>{item.label}</span>
-                  <ArrowIcon />
-                </Link>
-              ))}
+              {activeGroup.items.map((item) =>
+                isExternal(item.path) ? (
+                  <a
+                    key={`${activeGroup.label}-${item.label}`}
+                    href={item.path}
+                    className="nx-mega-link"
+                    onClick={closeMenus}
+                  >
+                    <span>{item.label}</span>
+                    <ArrowIcon />
+                  </a>
+                ) : (
+                  <Link
+                    key={`${activeGroup.label}-${item.label}`}
+                    to={item.path}
+                    className="nx-mega-link"
+                    onClick={closeMenus}
+                  >
+                    <span>{item.label}</span>
+                    <ArrowIcon />
+                  </Link>
+                )
+              )}
             </div>
           </div>
         )}
@@ -902,6 +1120,14 @@ export default function Header() {
             className="nx-mobile-menu"
             aria-label="Mobile navigation"
           >
+            <Link
+              to="/"
+              className="nx-mobile-home"
+              onClick={closeMenus}
+            >
+              Home
+            </Link>
+
             {navigation.map((group) => (
               <details key={group.label}>
                 <summary>
@@ -910,23 +1136,43 @@ export default function Header() {
                 </summary>
 
                 <div className="nx-mobile-links">
-                  <Link
-                    to={group.path}
-                    className="nx-mobile-overview"
-                    onClick={closeMenus}
-                  >
-                    Explore {group.label}
-                  </Link>
-
-                  {group.items.map((item) => (
-                    <Link
-                      key={item.path}
-                      to={item.path}
+                  {isExternal(group.path) ? (
+                    <a
+                      href={group.path}
+                      className="nx-mobile-overview"
                       onClick={closeMenus}
                     >
-                      {item.label}
+                      Explore {group.label}
+                    </a>
+                  ) : (
+                    <Link
+                      to={group.path}
+                      className="nx-mobile-overview"
+                      onClick={closeMenus}
+                    >
+                      Explore {group.label}
                     </Link>
-                  ))}
+                  )}
+
+                  {group.items.map((item) =>
+                    isExternal(item.path) ? (
+                      <a
+                        key={`${group.label}-${item.label}`}
+                        href={item.path}
+                        onClick={closeMenus}
+                      >
+                        {item.label}
+                      </a>
+                    ) : (
+                      <Link
+                        key={`${group.label}-${item.label}`}
+                        to={item.path}
+                        onClick={closeMenus}
+                      >
+                        {item.label}
+                      </Link>
+                    )
+                  )}
                 </div>
               </details>
             ))}
@@ -940,11 +1186,11 @@ export default function Header() {
             </Link>
 
             <Link
-              to="/request-proposal"
+              to="/contact"
               className="nx-mobile-proposal"
               onClick={closeMenus}
             >
-              Request a Proposal
+              Request Call Back
             </Link>
           </nav>
         )}
