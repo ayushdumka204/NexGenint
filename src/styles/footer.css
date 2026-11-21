@@ -10,31 +10,51 @@
 }
 .clean-footer .nf-main {
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
-  gap: 56px;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 52px;
   padding-block: 64px 52px;
 }
 .clean-footer .nf-brand {
-  padding-top: 20px;
+  padding-top: 10px;
 }
-.clean-footer .nf-statement {
-  margin: 0 0 24px;
+.clean-footer .nf-company-title {
+  display: block;
+  width: fit-content;
   color: #fff;
-  font-size: clamp(22px, 1.8vw, 24px);
-  font-weight: 550;
-  letter-spacing: -.035em;
-  line-height: 1.45;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  text-decoration: none;
+  transition: color .2s;
 }
-.clean-footer .nf-statement span {
-  color: #b6de88;
+.clean-footer .nf-brand-desc {
+  color: #d5cde2;
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 0 0 18px;
 }
-.clean-footer .nf-company {
+.clean-footer .nf-brand-contact {
+  display: grid;
+  gap: 6px;
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+.clean-footer .nf-brand-contact a {
   display: block;
   width: fit-content;
   color: #d5cde2;
   font-size: 13px;
-  line-height: 1.9;
+  line-height: 1.65;
   text-decoration: none;
+  transition: color .2s;
+}
+.clean-footer .nf-brand-contact a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .clean-footer .nf-expert {
   display: inline-flex;
@@ -68,9 +88,9 @@
 .clean-footer .nf-group h2 {
   margin: 0 0 16px;
   color: #fff;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.5;
-  letter-spacing: .07em;
+  letter-spacing: .05em;
   font-weight: 650;
   text-transform: uppercase;
 }
@@ -80,6 +100,66 @@
   min-height: 24px;
   color: inherit;
   text-decoration: none;
+}
+.clean-footer .nf-mobile-heading {
+  display: none;
+}
+.clean-footer .nf-contact-group {
+  min-width: 0;
+}
+.clean-footer .nf-contact-body {
+  display: block;
+}
+.clean-footer .nf-offices {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.clean-footer .nf-office {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.clean-footer .nf-office-name {
+  display: block;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.clean-footer .nf-office-address {
+  display: block;
+  font-style: normal;
+  color: #d5cde2;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.clean-footer .nf-social-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 6px;
+  padding-top: 4px;
+}
+.clean-footer .nf-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #d5cde2;
+  text-decoration: none;
+  transition: color .2s ease, transform .2s ease;
+}
+.clean-footer .nf-social-link:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+.clean-footer .nf-social-link svg {
+  height: 16px;
+  width: auto;
+  max-width: 20px;
+  fill: currentColor;
 }
 .clean-footer .nf-group-toggle {
   display: none;
@@ -150,9 +230,28 @@
   padding-block: 25px 30px;
   padding-right: 60px;
   color: #bfb2d1;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.7;
   letter-spacing: .035em;
+}
+.clean-footer .nf-legal-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.clean-footer .nf-legal-link {
+  color: #bfb2d1;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.clean-footer .nf-legal-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.clean-footer .nf-legal-sep {
+  opacity: .5;
+  color: #bfb2d1;
 }
 .clean-footer a:focus-visible,
 .clean-footer button:focus-visible {
@@ -163,7 +262,9 @@
 @media (hover: hover) {
   .clean-footer .nf-group-links a:hover,
   .clean-footer .nf-company:hover,
-  .clean-footer .nf-desktop-heading:hover {
+  .clean-footer .nf-company-title:hover,
+  .clean-footer .nf-desktop-heading:hover,
+  .clean-footer .nf-mobile-heading:hover {
     color: #fff;
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -205,7 +306,7 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .clean-footer .nf-group-links a {
-    font-size: 12px;
+    font-size: 13px;
   }
   .clean-footer .nf-philosophy {
     gap: 15px;
@@ -221,12 +322,20 @@
     padding-block: 36px 32px;
     gap: 30px;
   }
-  .clean-footer .nf-statement {
-    font-size: 25px;
-    margin-bottom: 18px;
+  .clean-footer .nf-company-title {
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
   }
-  .clean-footer .nf-expert {
-    margin-top: 14px;
+  .clean-footer .nf-brand-desc {
+    font-size: 13px;
+    line-height: 1.65;
+    margin-bottom: 16px;
+  }
+  .clean-footer .nf-brand-contact {
+    margin-bottom: 16px;
   }
   .clean-footer .nf-directory {
     display: block;
@@ -241,23 +350,71 @@
   .clean-footer .nf-desktop-heading {
     display: none;
   }
+  .clean-footer .nf-contact-group {
+    display: block !important;
+    border-bottom: 1px solid #ffffff24;
+    padding-bottom: 24px;
+  }
+  .clean-footer .nf-contact-group h2 {
+    margin: 0 0 10px;
+  }
+  .clean-footer .nf-mobile-heading {
+    display: flex;
+    align-items: center;
+    min-height: 54px;
+    color: #eee8f6;
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .clean-footer .nf-contact-group .nf-contact-body {
+    display: block !important;
+  }
+  .clean-footer .nf-offices {
+    gap: 14px;
+  }
+  .clean-footer .nf-office-name {
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+  .clean-footer .nf-office-address {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .clean-footer .nf-social-row {
+    gap: 20px;
+    margin-top: 8px;
+    padding-top: 6px;
+  }
+  .clean-footer .nf-social-link {
+    min-width: 32px;
+    min-height: 32px;
+  }
+  .clean-footer .nf-social-link svg {
+    height: 18px;
+    max-width: 22px;
+  }
   .clean-footer .nf-group-toggle {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
     width: 100%;
-    min-height: 58px;
+    min-height: 54px;
     padding: 15px 0;
     background: transparent;
     border: 0;
     border-radius: 0;
     color: #eee8f6;
     font: inherit;
-    text-transform: none;
-    letter-spacing: 0;
-    font-size: 14px;
-    font-weight: 500;
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: .05em;
+    text-transform: uppercase;
     text-align: left;
     cursor: pointer;
   }
@@ -281,9 +438,11 @@
   .clean-footer .nf-group-links a {
     display: flex;
     align-items: center;
+    width: 100%;
     min-height: 44px;
     padding-block: 8px;
     font-size: 13px;
+    line-height: 1.65;
   }
   .clean-footer .nf-contact-details {
     margin-top: 8px;
