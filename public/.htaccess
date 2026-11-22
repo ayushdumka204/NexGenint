@@ -1,0 +1,17 @@
+<IfModule mod_negotiation.c>
+  Options -MultiViews
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Let Apache serve built assets and existing files directly.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Hand client-side routes to the React application.
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+DirectoryIndex index.html
