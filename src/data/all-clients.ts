@@ -1,0 +1,198 @@
+// Verified client logos dataset - categorized by industry segments
+export interface ClientEntry {
+  name: string;
+  slug: string;
+  image: string;
+  category: string;
+}
+
+export interface ClientCategoryGroup {
+  category: string;
+  slug: string;
+  clients: ClientEntry[];
+}
+
+export const clientsByCategory: ClientCategoryGroup[] = [
+  {
+    category: "IIMs",
+    slug: "iims",
+    clients: [
+      { name: "IIM Indore", slug: "iim-indore", image: "/images/clients/bw/iim-indore.png", category: "IIMs" },
+      { name: "IIM Udaipur", slug: "iim-udaipur", image: "/images/clients/bw/iim-udaipur.png", category: "IIMs" },
+      { name: "IIM Kashipur", slug: "iim-kashipur", image: "/images/clients/bw/iim-kashipur.png", category: "IIMs" },
+      { name: "IIM Amritsar", slug: "iim-amritsar", image: "/images/clients/bw/iim-amritsar.png", category: "IIMs" },
+      { name: "IIM Bangalore", slug: "iim-bangalore", image: "/images/clients/bw/iim-bangalore.png", category: "IIMs" },
+      { name: "IIM Kozhikode", slug: "iim-kozhikode", image: "/images/clients/bw/iim-kozhikode.png", category: "IIMs" },
+      { name: "IIM Ahmedabad", slug: "iim-ahmedabad", image: "/images/clients/bw/iim-ahmedabad.png", category: "IIMs" },
+      { name: "IIM Raipur", slug: "iim-raipur", image: "/images/clients/bw/iim-raipur.png", category: "IIMs" },
+      { name: "IIM Rohtak", slug: "iim-rohtak", image: "/images/clients/bw/iim-rohtak.png", category: "IIMs" },
+      { name: "IIM Sambalpur", slug: "iim-sambalpur", image: "/images/clients/bw/iim-sambalpur.png", category: "IIMs" },
+      { name: "IIM Bodh Gaya", slug: "iim-bodh-gaya", image: "/images/clients/bw/iim-bodh-gaya.png", category: "IIMs" },
+      { name: "IIM Ranchi", slug: "iim-ranchi", image: "/images/clients/bw/iim-ranchi.png", category: "IIMs" },
+      { name: "IIM Lucknow", slug: "iim-lucknow", image: "/images/clients/bw/iim-lucknow.png", category: "IIMs" },
+      { name: "IIM Tiruchirappalli", slug: "iim-trichy", image: "/images/clients/bw/iim-trichy.png", category: "IIMs" },
+    ],
+  },
+  {
+    category: "Leading Institutions",
+    slug: "leading-institutions",
+    clients: [
+      { name: "MDI Gurgaon", slug: "mdi-gurgaon", image: "/images/clients/bw/mdi-gurgaon.png", category: "Leading Institutions" },
+      { name: "SPJIMR", slug: "spjimr", image: "/images/clients/bw/spjimr.png", category: "Leading Institutions" },
+      { name: "IMI New Delhi", slug: "imi-delhi", image: "/images/clients/bw/imi-delhi.png", category: "Leading Institutions" },
+      { name: "ISB", slug: "isb", image: "/images/clients/bw/isb.png", category: "Leading Institutions" },
+      { name: "XLRI", slug: "xlri", image: "/images/clients/bw/xlri.png", category: "Leading Institutions" },
+      { name: "FORE School of Management", slug: "fore", image: "/images/clients/bw/fore.png", category: "Leading Institutions" },
+      { name: "TAPMI", slug: "tapmi", image: "/images/clients/bw/tapmi.png", category: "Leading Institutions" },
+      { name: "IMT Ghaziabad", slug: "imt-ghaziabad", image: "/images/clients/bw/imt-ghaziabad.png", category: "Leading Institutions" },
+      { name: "O.P. Jindal Global University", slug: "op-jindal", image: "/images/clients/bw/op-jindal.png", category: "Leading Institutions" },
+      { name: "Aligarh Muslim University", slug: "amu", image: "/images/clients/bw/amu.png", category: "Leading Institutions" },
+      { name: "Somaiya Vidyavihar", slug: "somaiya", image: "/images/clients/bw/somaiya.png", category: "Leading Institutions" },
+      { name: "JIMS Rohini", slug: "jims", image: "/images/clients/bw/jims.png", category: "Leading Institutions" },
+      { name: "Sharda University", slug: "sharda-university", image: "/images/clients/bw/sharda-university.png", category: "Leading Institutions" },
+      { name: "Amity University", slug: "amity-university", image: "/images/clients/bw/amity-university.png", category: "Leading Institutions" },
+      { name: "IIT Roorkee", slug: "iit-roorkee", image: "/images/clients/bw/iit-roorkee.png", category: "Leading Institutions" },
+      { name: "IIT Delhi", slug: "iit-delhi", image: "/images/clients/bw/iit-delhi.png", category: "Leading Institutions" },
+      { name: "IIT Kanpur", slug: "iit-kanpur", image: "/images/clients/bw/iit-kanpur.png", category: "Leading Institutions" },
+      { name: "Lovely Professional University", slug: "lpu", image: "/images/clients/bw/lpu.png", category: "Leading Institutions" },
+      { name: "GB Pant University", slug: "gb-pant", image: "/images/clients/bw/gb-pant.png", category: "Leading Institutions" },
+      { name: "NIT Rourkela", slug: "nit-rourkela", image: "/images/clients/bw/nit-rourkela.png", category: "Leading Institutions" },
+      { name: "NIT Trichy", slug: "nit-trichy", image: "/images/clients/bw/nit-trichy.png", category: "Leading Institutions" },
+    ],
+  },
+  {
+    category: "Global Universities",
+    slug: "global-universities",
+    clients: [
+      { name: "Florida International University", slug: "fiu", image: "/images/clients/bw/fiu.png", category: "Global Universities" },
+      { name: "NTU Singapore", slug: "ntu", image: "/images/clients/bw/ntu.png", category: "Global Universities" },
+      { name: "Universität Bonn", slug: "universitat-bonn", image: "/images/clients/bw/universitat-bonn.png", category: "Global Universities" },
+      { name: "Universität Duisburg-Essen", slug: "universitat-duisburg-essen", image: "/images/clients/bw/universitat-duisburg-essen.png", category: "Global Universities" },
+      { name: "Texas Tech University", slug: "texas-tech", image: "/images/clients/bw/texas-tech.png", category: "Global Universities" },
+      { name: "Emory University", slug: "emory-university", image: "/images/clients/bw/emory-university.png", category: "Global Universities" },
+      { name: "University of Illinois", slug: "illinois", image: "/images/clients/bw/illinois.png", category: "Global Universities" },
+      { name: "Princeton University", slug: "princeton", image: "/images/clients/bw/princeton.png", category: "Global Universities" },
+    ],
+  },
+  {
+    category: "FMCG",
+    slug: "fmcg",
+    clients: [
+      { name: "Saahaj Milk", slug: "saahaj", image: "/images/clients/bw/saahaj.png", category: "FMCG" },
+      { name: "P Mark Mustard Oil", slug: "p-mark", image: "/images/clients/bw/p-mark.png", category: "FMCG" },
+      { name: "Godfrey Phillips", slug: "godfrey-phillips", image: "/images/clients/bw/godfrey-phillips.png", category: "FMCG" },
+      { name: "Riddhi Siddhi", slug: "riddhi-siddhi", image: "/images/clients/bw/riddhi-siddhi.png", category: "FMCG" },
+      { name: "Amira Basmati", slug: "amira", image: "/images/clients/bw/amira.png", category: "FMCG" },
+      { name: "Chuk-de Spices", slug: "chuk-de", image: "/images/clients/bw/chuk-de.png", category: "FMCG" },
+      { name: "Dairy Fun", slug: "dairy-fun", image: "/images/clients/bw/dairy-fun.png", category: "FMCG" },
+      { name: "Salinee Milk", slug: "salinee", image: "/images/clients/bw/salinee.png", category: "FMCG" },
+      { name: "ITC Limited", slug: "itc", image: "/images/clients/bw/itc.png", category: "FMCG" },
+      { name: "Astaberry", slug: "astaberry", image: "/images/clients/bw/astaberry.png", category: "FMCG" },
+      { name: "Kohinoor Foods", slug: "kohinoor-foods", image: "/images/clients/bw/kohinoor-foods.png", category: "FMCG" },
+      { name: "Lotus Herbals", slug: "lotus-herbals", image: "/images/clients/bw/lotus-herbals.png", category: "FMCG" },
+      { name: "Zoff Spices", slug: "zoff", image: "/images/clients/bw/zoff.png", category: "FMCG" },
+      { name: "Hamdard", slug: "hamdard", image: "/images/clients/bw/hamdard.png", category: "FMCG" },
+    ],
+  },
+  {
+    category: "Pharma & Healthcare",
+    slug: "healthcare",
+    clients: [
+      { name: "Abbott", slug: "abbott", image: "/images/clients/bw/abbott.png", category: "Pharma & Healthcare" },
+      { name: "Apex Laboratories", slug: "apex-laboratories", image: "/images/clients/bw/apex-laboratories.png", category: "Pharma & Healthcare" },
+      { name: "Aviorion", slug: "aviorion", image: "/images/clients/bw/aviorion.png", category: "Pharma & Healthcare" },
+      { name: "Coloplast", slug: "coloplast", image: "/images/clients/bw/coloplast.png", category: "Pharma & Healthcare" },
+      { name: "Samsung Medison", slug: "samsung-medison", image: "/images/clients/bw/samsung-medison.png", category: "Pharma & Healthcare" },
+      { name: "Alkem Laboratories", slug: "alkem", image: "/images/clients/bw/alkem.png", category: "Pharma & Healthcare" },
+      { name: "Baxter", slug: "baxter", image: "/images/clients/bw/baxter.png", category: "Pharma & Healthcare" },
+      { name: "Esaote", slug: "esaote", image: "/images/clients/bw/esaote.png", category: "Pharma & Healthcare" },
+      { name: "Redcliffe Labs", slug: "redcliffe-labs", image: "/images/clients/bw/redcliffe-labs.png", category: "Pharma & Healthcare" },
+      { name: "HLL Lifecare", slug: "hll-lifecare", image: "/images/clients/bw/hll-lifecare.png", category: "Pharma & Healthcare" },
+    ],
+  },
+  {
+    category: "Startups",
+    slug: "startups",
+    clients: [
+      { name: "Quikr", slug: "quikr", image: "/images/clients/bw/quikr.png", category: "Startups" },
+      { name: "Dunzo", slug: "dunzo", image: "/images/clients/bw/dunzo.png", category: "Startups" },
+      { name: "Wheelseye", slug: "wheelseye", image: "/images/clients/bw/wheelseye.png", category: "Startups" },
+      { name: "Testify", slug: "testify", image: "/images/clients/bw/testify.png", category: "Startups" },
+      { name: "Ask An Expert", slug: "ask-an-expert", image: "/images/clients/bw/ask-an-expert.png", category: "Startups" },
+      { name: "NYSAA", slug: "nysaa", image: "/images/clients/bw/nysaa.png", category: "Startups" },
+      { name: "Liqvid", slug: "liqvid", image: "/images/clients/bw/liqvid.png", category: "Startups" },
+      { name: "Autodesk", slug: "autodesk", image: "/images/clients/bw/autodesk.png", category: "Startups" },
+    ],
+  },
+  {
+    category: "Research & Consulting Firms",
+    slug: "consulting",
+    clients: [
+      { name: "Data Resources Inc", slug: "data-resources", image: "/images/clients/bw/data-resources.png", category: "Research & Consulting Firms" },
+      { name: "KOTRA", slug: "kotra", image: "/images/clients/bw/kotra.png", category: "Research & Consulting Firms" },
+      { name: "NEC Corporation", slug: "nec", image: "/images/clients/bw/nec.png", category: "Research & Consulting Firms" },
+      { name: "Hyper Network Society", slug: "hyper-network-society", image: "/images/clients/bw/hyper-network-society.png", category: "Research & Consulting Firms" },
+      { name: "KPMG", slug: "kpmg", image: "/images/clients/bw/kpmg.png", category: "Research & Consulting Firms" },
+      { name: "EY", slug: "ey", image: "/images/clients/bw/ey.png", category: "Research & Consulting Firms" },
+      { name: "Bain & Company", slug: "bain", image: "/images/clients/bw/bain.png", category: "Research & Consulting Firms" },
+      { name: "Frost & Sullivan", slug: "frost-sullivan", image: "/images/clients/bw/frost-sullivan.png", category: "Research & Consulting Firms" },
+      { name: "Knight Frank", slug: "knight-frank", image: "/images/clients/bw/knight-frank.png", category: "Research & Consulting Firms" },
+      { name: "IMS Health", slug: "ims-health", image: "/images/clients/bw/ims-health.png", category: "Research & Consulting Firms" },
+      { name: "Accenture Strategy", slug: "accenture", image: "/images/clients/bw/accenture.png", category: "Research & Consulting Firms" },
+      { name: "Leyhausen", slug: "leyhausen", image: "/images/clients/bw/leyhausen.png", category: "Research & Consulting Firms" },
+      { name: "Spire Research", slug: "spire-research", image: "/images/clients/bw/spire-research.png", category: "Research & Consulting Firms" },
+      { name: "TERI", slug: "teri", image: "/images/clients/bw/teri.png", category: "Research & Consulting Firms" },
+      { name: "GlobalData", slug: "globaldata", image: "/images/clients/bw/globaldata.png", category: "Research & Consulting Firms" },
+      { name: "IDC", slug: "idc", image: "/images/clients/bw/idc.png", category: "Research & Consulting Firms" },
+    ],
+  },
+  {
+    category: "Automobiles",
+    slug: "automobiles",
+    clients: [
+      { name: "Hyundai", slug: "hyundai", image: "/images/clients/bw/hyundai.png", category: "Automobiles" },
+      { name: "Nissan", slug: "nissan", image: "/images/clients/bw/nissan.png", category: "Automobiles" },
+      { name: "Renault Nissan", slug: "renault-nissan", image: "/images/clients/bw/renault-nissan.png", category: "Automobiles" },
+      { name: "Takata", slug: "takata", image: "/images/clients/bw/takata.png", category: "Automobiles" },
+      { name: "HPCL", slug: "hpcl", image: "/images/clients/bw/hpcl.png", category: "Automobiles" },
+    ],
+  },
+  {
+    category: "Consumer Durables",
+    slug: "consumer-durables",
+    clients: [
+      { name: "Nippo", slug: "nippo", image: "/images/clients/bw/nippo.png", category: "Consumer Durables" },
+      { name: "Haier", slug: "haier", image: "/images/clients/bw/haier.png", category: "Consumer Durables" },
+      { name: "Wipro", slug: "wipro", image: "/images/clients/bw/wipro.png", category: "Consumer Durables" },
+      { name: "Okaya", slug: "okaya", image: "/images/clients/bw/okaya.png", category: "Consumer Durables" },
+      { name: "Panasonic", slug: "panasonic", image: "/images/clients/bw/panasonic.png", category: "Consumer Durables" },
+      { name: "Geep", slug: "geep", image: "/images/clients/bw/geep.png", category: "Consumer Durables" },
+    ],
+  },
+  {
+    category: "Other Industries",
+    slug: "other-industries",
+    clients: [
+      { name: "Relaxo", slug: "relaxo", image: "/images/clients/bw/relaxo.png", category: "Other Industries" },
+      { name: "Cello", slug: "cello", image: "/images/clients/bw/cello.png", category: "Other Industries" },
+      { name: "Toyo Ink", slug: "toyo-ink", image: "/images/clients/bw/toyo-ink.png", category: "Other Industries" },
+      { name: "Yanai", slug: "yanai", image: "/images/clients/bw/yanai.png", category: "Other Industries" },
+      { name: "BPRD", slug: "bprd", image: "/images/clients/bw/bprd.png", category: "Other Industries" },
+      { name: "Vodafone", slug: "vodafone", image: "/images/clients/bw/vodafone.png", category: "Other Industries" },
+      { name: "Zamil Air Conditioners", slug: "zamil", image: "/images/clients/bw/zamil.png", category: "Other Industries" },
+      { name: "Akshaya Patra", slug: "akshaya-patra", image: "/images/clients/bw/akshaya-patra.png", category: "Other Industries" },
+      { name: "DTDC", slug: "dtdc", image: "/images/clients/bw/dtdc.png", category: "Other Industries" },
+      { name: "Hindustan Times", slug: "hindustan-times", image: "/images/clients/bw/hindustan-times.png", category: "Other Industries" },
+      { name: "Godrej Properties", slug: "godrej", image: "/images/clients/bw/godrej.png", category: "Other Industries" },
+      { name: "ICICI Bank", slug: "icici-bank", image: "/images/clients/bw/icici-bank.png", category: "Other Industries" },
+      { name: "Somfy", slug: "somfy", image: "/images/clients/bw/somfy.png", category: "Other Industries" },
+      { name: "EXIM Bank", slug: "exim-bank", image: "/images/clients/bw/exim-bank.png", category: "Other Industries" },
+      { name: "ChildFund International", slug: "childfund", image: "/images/clients/bw/childfund.png", category: "Other Industries" },
+      { name: "KFC", slug: "kfc", image: "/images/clients/bw/kfc.png", category: "Other Industries" },
+      { name: "Dixy Chicken", slug: "dixy-chicken", image: "/images/clients/bw/dixy-chicken.png", category: "Other Industries" },
+      { name: "Harrison Locks", slug: "harrison-locks", image: "/images/clients/bw/harrison-locks.png", category: "Other Industries" },
+    ],
+  },
+];
+
+export const allClients: ClientEntry[] = clientsByCategory.flatMap((group) => group.clients);
