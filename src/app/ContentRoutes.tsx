@@ -1,18 +1,22 @@
+import { lazy, Suspense } from "react"
 import { useParams } from "react-router"
 import { getEntry } from "@/data/catalog"
 import type { ContentKind } from "@/types/content"
 import SolutionPage from "@/pages/solutions/SolutionPage"
 import MethodologyPage from "@/pages/methodologies/MethodologyPage"
-import IndustryPage from "@/pages/industries/IndustryPage"
-import FieldworkPage from "@/pages/operations/FieldworkPage"
+
+const StartupMarketResearchPage = lazy(
+  () => import("@/pages/solutions/StartupMarketResearchPage")
+)
+const AcademicResearchPage = lazy(
+  () => import("@/pages/solutions/AcademicResearchPage")
+)
 import AcademicPage from "@/pages/academic/AcademicPage"
-import ArticlePage from "@/pages/resources/ArticlePage"
-import ReportPage from "@/pages/resources/ReportPage"
-import CaseStudyPage from "@/pages/resources/CaseStudyPage"
-import GuidePage from "@/pages/resources/GuidePage"
 import NotFoundPage from "@/pages/NotFoundPage"
 import ResearchDetailPage from "@/pages/ResearchDetailPage"
 import { getResearchDocument } from "@/data/research-content"
+import { industryPageRegistry } from "@/pages/industries"
+import { dataFieldworkPageRegistry } from "@/pages/data-and-fieldwork"
 
 function useEntry(kind: ContentKind) {
   const { slug = "" } = useParams()
@@ -21,6 +25,20 @@ function useEntry(kind: ContentKind) {
 
 export function SolutionRoute() {
   const entry = useEntry("solution")
+  if (entry?.slug === "startup-market-research") {
+    return (
+      <Suspense fallback={null}>
+        <StartupMarketResearchPage />
+      </Suspense>
+    )
+  }
+  if (entry?.slug === "academic-research") {
+    return (
+      <Suspense fallback={null}>
+        <AcademicResearchPage />
+      </Suspense>
+    )
+  }
   const document = entry && getResearchDocument(entry.path)
   if (entry && document)
     return <ResearchDetailPage entry={entry} document={document} />
@@ -34,36 +52,18 @@ export function MethodologyRoute() {
   return entry ? <MethodologyPage entry={entry} /> : <NotFoundPage />
 }
 export function IndustryRoute() {
-  const entry = useEntry("industry")
-  const document = entry && getResearchDocument(entry.path)
-  if (entry && document)
-    return <ResearchDetailPage entry={entry} document={document} />
-  return entry ? <IndustryPage entry={entry} /> : <NotFoundPage />
+  const { slug = "" } = useParams()
+  const InternalIndustryPage = industryPageRegistry[slug]
+  return InternalIndustryPage ? <InternalIndustryPage /> : <NotFoundPage />
 }
 export function FieldworkRoute() {
-  const entry = useEntry("fieldwork")
-  const document = entry && getResearchDocument(entry.path)
-  if (entry && document)
-    return <ResearchDetailPage entry={entry} document={document} />
-  return entry ? <FieldworkPage entry={entry} /> : <NotFoundPage />
+  const { slug = "" } = useParams()
+  const InternalFieldworkPage = dataFieldworkPageRegistry[slug]
+  return InternalFieldworkPage ? <InternalFieldworkPage /> : <NotFoundPage />
 }
 export function AcademicRoute() {
-  const entry = useEntry("academic")
-  return entry ? <AcademicPage entry={entry} /> : <NotFoundPage />
-}
-export function ArticleRoute() {
-  const entry = useEntry("insight")
-  return entry ? <ArticlePage entry={entry} /> : <NotFoundPage />
-}
-export function ReportRoute() {
-  const entry = useEntry("report")
-  return entry ? <ReportPage entry={entry} /> : <NotFoundPage />
-}
-export function CaseStudyRoute() {
-  const entry = useEntry("case-study")
-  return entry ? <CaseStudyPage entry={entry} /> : <NotFoundPage />
-}
-export function GuideRoute() {
-  const entry = useEntry("guide")
-  return entry ? <GuidePage entry={entry} /> : <NotFoundPage />
+  if (typeof window !== "undefined") {
+    window.location.replace("https://nexgenacademicresearch.com/")
+  }
+  return null
 }
