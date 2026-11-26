@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(\.env|\.env\..*|database\.sql|composer\.(json|lock)|README-HOSTINGER\.txt)$">
+  Require all denied
+</FilesMatch>
