@@ -1,10 +1,18 @@
-import { ChangeEvent, FormEvent, useState } from "react"
+import { ChangeEvent, FormEvent, useEffect, useState } from "react"
+import { Link, useNavigate } from "react-router"
+import { setPageMetadata } from "@/lib/seo"
+import PhoneInputModule from "react-phone-input-2"
+import "react-phone-input-2/lib/style.css"
 import dpdpActImage from "@/assets/certifications/dpdp-act-2023.png"
 import isoCertificateImage from "@/assets/certifications/nexgen-iso-9001-certificate.png"
 import isoLogoImage from "@/assets/certifications/iso-9001-2015.png"
 import q2aLogoImage from "@/assets/certifications/q2a-uk.png"
 
 type IconName = "check" | "mail" | "phone" | "shield" | "upload" | "arrow" | "file"
+
+const PhoneInput =
+  (PhoneInputModule as unknown as { default?: typeof PhoneInputModule })
+    .default ?? PhoneInputModule
 
 const countries = [
   "Australia",
@@ -32,18 +40,6 @@ const countries = [
   "United Arab Emirates",
   "United Kingdom",
   "United States",
-] as const
-
-const countryCodes = [
-  "+91",
-  "+1",
-  "+44",
-  "+61",
-  "+65",
-  "+971",
-  "+880",
-  "+977",
-  "+94",
 ] as const
 
 const workTypes = [
@@ -148,13 +144,27 @@ function Icon({ name }: { name: IconName }) {
 }
 
 export default function ContactUs() {
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    setPageMetadata(
+      "Contact | market research service provider firm in delhi, india",
+      "Connect with NexGen Market Research in New Delhi for consumer insights, B2B/B2C surveys, PAN-India fieldwork, and custom research proposals.",
+      "/contact",
+      "market research services, market research proposal, market research firm, market research consulting firm"
+    )
+    window.scrollTo({ top: 0, behavior: "auto" })
+  }, [])
   const [submitted, setSubmitted] = useState(false)
   const [sent, setSent] = useState(false)
+  const [loading, setLoading] = useState(false)
   const [fileName, setFileName] = useState("")
   const [fileError, setFileError] = useState("")
   const [captcha, setCaptcha] = useState(createCaptcha)
   const [captchaAnswer, setCaptchaAnswer] = useState("")
   const [captchaError, setCaptchaError] = useState("")
+  const [phone, setPhone] = useState("")
+  const [countryCode, setCountryCode] = useState("+91")
 
   const handleFile = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
@@ -177,13 +187,16 @@ export default function ContactUs() {
     setFileError("")
   }
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    if (loading) return
     setSubmitted(true)
     setSent(false)
 
-    if (!event.currentTarget.checkValidity() || fileError) {
-      event.currentTarget.reportValidity()
+    const form = event.currentTarget
+
+    if (!form.checkValidity() || fileError) {
+      form.reportValidity()
       return
     }
 
@@ -193,7 +206,49 @@ export default function ContactUs() {
     }
 
     setCaptchaError("")
-    setSent(true)
+    setLoading(true)
+
+    try {
+      const formData = new FormData(form)
+
+      const response = await fetch(
+        "https://www.nexgenint.com/api-backend/api/contact.php",
+        {
+          method: "POST",
+          body: formData,
+        },
+      )
+
+      const responseText = await response.text()
+      let result: { success?: boolean; message?: string } = {}
+      if (responseText.trim() !== "") {
+        try {
+          result = JSON.parse(responseText) as typeof result
+        } catch {
+          throw new Error(
+            `The contact API returned an invalid response (HTTP ${response.status}).`,
+          )
+        }
+      }
+
+      if (!response.ok || result.success !== true) {
+        throw new Error(
+          result.message ||
+            `Unable to submit your inquiry (HTTP ${response.status}).`,
+        )
+      }
+
+      navigate("/thank-you")
+    } catch (error) {
+      console.error("Contact form submission failed:", error)
+      window.alert(
+        error instanceof Error
+          ? error.message
+          : "Unable to submit your inquiry. Please try again.",
+      )
+    } finally {
+      setLoading(false)
+    }
   }
 
   const refreshCaptcha = () => {
@@ -214,8 +269,11 @@ export default function ContactUs() {
             </h1>
             <p className="ng-intro">
               Whether you&apos;re a business, institution or independent
-              researcher, tell us what you need to understand. Our team is ready
-              to shape a clear, practical research path with you.
+              researcher seeking custom{" "}
+              <Link to="/market-research-solutions-provider" className="inline-keyword-link">
+                market research solutions
+              </Link>
+              , tell us what you need to understand. Our team is ready to shape a clear, practical research path with you.
             </p>
 
             <div className="ng-trust-list">
@@ -282,7 +340,13 @@ export default function ContactUs() {
                 <h2>Tell us about your project</h2>
               </div>
               <span className="ng-form-mark" aria-hidden="true">
-                N
+                <img
+                  src="/emblem_isolated.png"
+                  alt="NexGen Logo"
+                  className="ng-form-mark-img"
+                  width="32"
+                  height="32"
+                />
               </span>
             </div>
 
@@ -320,22 +384,29 @@ export default function ContactUs() {
                   Phone Number <b>*</b>
                 </legend>
                 <div className="ng-phone-control">
-                  <select
-                    name="countryCode"
-                    aria-label="Country code"
-                    defaultValue="+91"
-                  >
-                    {countryCodes.map((code) => (
-                      <option key={code}>{code}</option>
-                    ))}
-                  </select>
-                  <input
-                    name="phone"
-                    type="tel"
-                    inputMode="tel"
+                  <PhoneInput
+                    country="in"
+                    value={phone}
+                    onChange={(value, data) => {
+                      setPhone(value)
+                      if ("dialCode" in data) {
+                        setCountryCode(`+${data.dialCode}`)
+                      }
+                    }}
+                    enableSearch
+                    searchPlaceholder="Search countries"
+                    inputProps={{
+                      name: "phone",
+                      required: true,
+                      "aria-label": "Phone number",
+                    }}
                     placeholder="Enter phone number"
-                    pattern="[0-9 ()+-]{7,20}"
-                    required
+                  />
+                  <input
+                    type="hidden"
+                    name="countryCode"
+                    value={countryCode}
+                    readOnly
                   />
                 </div>
                 <small className="ng-error">
@@ -358,15 +429,16 @@ export default function ContactUs() {
               </label>
 
               <label className="ng-field">
-                <span>State</span>
+                <span>City / State</span>
                 <input
                   name="state"
                   type="text"
-                  placeholder="Enter state or province"
+                  placeholder="Enter city / state or province"
                 />
               </label>
 
-              <label className="ng-field">
+              {/* Organization Name field commented out as requested */}
+              {/* <label className="ng-field">
                 <span>
                   Organization Name <em>Optional</em>
                 </span>
@@ -375,9 +447,10 @@ export default function ContactUs() {
                   type="text"
                   placeholder="Company or institution"
                 />
-              </label>
+              </label> */}
 
-              <label className="ng-field ng-field-full">
+              {/* Type of Work field commented out as requested */}
+              {/* <label className="ng-field ng-field-full">
                 <span>
                   Type of Work <em>Optional</em>
                 </span>
@@ -389,24 +462,21 @@ export default function ContactUs() {
                     <option key={type}>{type}</option>
                   ))}
                 </select>
-              </label>
+              </label> */}
 
               <label className="ng-field ng-field-full">
                 <span>
-                  Project Description <b>*</b>
+                  Project Description <em>Optional</em>
                 </span>
                 <textarea
                   name="projectDescription"
                   placeholder="Share your research objectives, audience, geography and any specific requirements..."
                   rows={5}
-                  required
                 />
-                <small className="ng-error">
-                  Please tell us a little about your project.
-                </small>
               </label>
 
-              <label className="ng-field">
+              {/* Expected Timeline field commented out as requested */}
+              {/* <label className="ng-field">
                 <span>
                   Expected Timeline <em>Optional</em>
                 </span>
@@ -420,9 +490,10 @@ export default function ContactUs() {
                   <option>3+ months</option>
                   <option>To be discussed</option>
                 </select>
-              </label>
+              </label> */}
 
-              <label className="ng-field">
+              {/* Sample Size field commented out as requested */}
+              {/* <label className="ng-field">
                 <span>
                   Sample Size <em>Optional</em>
                 </span>
@@ -431,9 +502,10 @@ export default function ContactUs() {
                   type="text"
                   placeholder="e.g. 500 respondents"
                 />
-              </label>
+              </label> */}
 
-              <label className="ng-field ng-field-full ng-upload">
+              {/* File Upload field commented out as requested */}
+              {/* <label className="ng-field ng-field-full ng-upload">
                 <span>
                   File Upload <em>Optional</em>
                 </span>
@@ -466,7 +538,7 @@ export default function ContactUs() {
                 {fileError && (
                   <small className="ng-file-error">{fileError}</small>
                 )}
-              </label>
+              </label> */}
 
               <div className="ng-field ng-field-full ng-captcha">
                 <span>
@@ -508,13 +580,39 @@ export default function ContactUs() {
               </div>
             </div>
 
-            <button className="ng-submit" type="submit">
-              Submit Research Inquiry <Icon name="arrow" />
+            <button
+              className="ng-submit"
+              type="submit"
+              disabled={loading}
+              aria-busy={loading}
+            >
+              {loading ? (
+                <>
+                  <svg
+                    className="ng-spinner"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="9.5"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeDasharray="40 25"
+                    />
+                  </svg>
+                  <span>Submitting inquiry…</span>
+                </>
+              ) : (
+                <>
+                  Submit Research Inquiry <Icon name="arrow" />
+                </>
+              )}
             </button>
-            <p className="ng-form-note">
-              <Icon name="shield" /> Your information will be used only to
-              respond to this inquiry.
-            </p>
             {sent && (
               <p className="ng-success" role="status">
                 Thank you. Your inquiry is ready to be connected to your
@@ -532,16 +630,16 @@ export default function ContactUs() {
             <p className="ng-eyebrow">By the numbers</p>
             <h2 id="ng-stats-title">Experience That Delivers at Scale</h2>
             <p>
-              Long-standing research capability, extensive panels and support
+              Long-standing research capability, extensive panels and nationwide{" "}
+              <Link to="/data-collection-services" className="inline-keyword-link">
+                primary data collection services
+              </Link>{" "}
               across India.
             </p>
           </div>
           <div className="ng-metrics">
-            {metrics.map(([value, label], index) => (
+            {metrics.map(([value, label]) => (
               <div className="ng-metric" key={label}>
-                <span className="ng-metric-index">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
                 <strong>{value}</strong>
                 <p>{label}</p>
               </div>
@@ -558,15 +656,17 @@ export default function ContactUs() {
               Certified Standards. <span>Trusted Research.</span>
             </h2>
             <p>
-              Quality-led processes and responsible data practices form the
-              foundation of every engagement.
+              Quality-led processes backed by our{" "}
+              <Link to="/company/quality" className="inline-keyword-link">
+                FactCheck quality framework
+              </Link>{" "}
+              and responsible data practices form the foundation of every engagement.
             </p>
           </div>
 
           <div className="ng-cert-cards">
-            {certifications.map((cert, index) => (
+            {certifications.map((cert) => (
               <article className="ng-cert-card" key={cert.title}>
-                <span className="ng-cert-number">0{index + 1}</span>
                 <div className="ng-cert-symbol">
                   <img src={cert.image} alt={cert.alt} />
                 </div>
@@ -639,13 +739,13 @@ export default function ContactUs() {
               for your research.
             </p>
           </div>
-          <a
+          <button
+            type="button"
             className="ng-cta-button"
-            href="#top"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           >
             Discuss Your Project <Icon name="arrow" />
-          </a>
+          </button>
         </div>
       </section>
 
@@ -715,7 +815,8 @@ export default function ContactUs() {
         .ng-form-heading { display: flex; justify-content: space-between; gap: 20px; align-items: center; margin-bottom: 30px; padding-bottom: 24px; border-bottom: 1px solid var(--ng-line); }
         .ng-form-kicker { margin: 0 0 5px; color: var(--ng-green); font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
         .ng-form-heading h2 { margin: 0; color: var(--ng-navy); font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.7rem, 2.5vw, 2.1rem); font-weight: 500; }
-        .ng-form-mark { display: grid; width: 48px; height: 48px; flex: 0 0 auto; place-items: center; border-radius: 50%; color: #fff; background: var(--ng-purple); font-family: Georgia, serif; font-size: 1.3rem; }
+        .ng-form-mark { display: grid; width: 48px; height: 48px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #ffffff; border: 1.5px solid rgba(44,17,97,.12); box-shadow: 0 4px 12px rgba(44,17,97,.08); padding: 7px; overflow: hidden; }
+        .ng-form-mark-img { width: 100%; height: 100%; object-fit: contain; display: block; }
         .ng-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 18px; }
         .ng-field { display: block; min-width: 0; margin: 0; padding: 0; border: 0; }
         .ng-field-full { grid-column: 1 / -1; }
@@ -730,9 +831,12 @@ export default function ContactUs() {
         .ng-field textarea { display: block; min-height: 126px; resize: vertical; padding: 13px; }
         .ng-field input::placeholder, .ng-field textarea::placeholder { color: #a1a8b2; }
         .ng-field input:focus, .ng-field select:focus, .ng-field textarea:focus { border-color: var(--ng-purple); box-shadow: 0 0 0 3px rgba(44,17,97,.09); }
-        .ng-phone-control { display: flex; }
-        .ng-phone-control select { width: 79px; flex: 0 0 auto; border-radius: 9px 0 0 9px; border-right: 0; background: #f8f7fb; }
-        .ng-phone-control input:not([type="file"]) { border-radius: 0 9px 9px 0; }
+        .ng-phone-control { position: relative; }
+        .ng-phone-control .react-tel-input { width: 100%; }
+        .ng-phone-control .react-tel-input .form-control { width: 100%; padding-left: 52px; border-radius: 9px; }
+        .ng-phone-control .react-tel-input .flag-dropdown { border: 1px solid #d9dde4; border-radius: 9px 0 0 9px; background: #f8f7fb; }
+        .ng-phone-control .react-tel-input .selected-flag { width: 48px; border-radius: 9px 0 0 9px; }
+        .ng-phone-control .react-tel-input .country-list { z-index: 3; width: min(320px, 80vw); }
         .ng-error { display: none; margin-top: 5px; color: #b42318; font-size: .7rem; }
         .ng-form-card[data-submitted="true"] input:invalid, .ng-form-card[data-submitted="true"] textarea:invalid { border-color: #d92d20; box-shadow: 0 0 0 3px rgba(217,45,32,.07); }
         .ng-form-card[data-submitted="true"] input:invalid ~ .ng-error,
@@ -757,7 +861,10 @@ export default function ContactUs() {
         .ng-captcha-help { display: block; margin-top: 6px; color: var(--ng-muted); font-size: .68rem; }
         .ng-submit, .ng-cta-button, .ng-outline-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; text-decoration: none; transition: background .18s, border-color .18s, transform .18s; }
         .ng-submit { width: 100%; min-height: 54px; margin-top: 26px; cursor: pointer; border: 0; border-radius: 9px; color: #fff; background: var(--ng-purple); font: inherit; font-size: .9rem; font-weight: 800; box-shadow: 0 10px 22px rgba(44,17,97,.2); }
-        .ng-submit:hover { color: #172b43; background: var(--ng-green); transform: translateY(-1px); box-shadow: 0 10px 22px rgba(128,203,38,.22); }
+        .ng-submit:hover:not(:disabled) { color: #172b43; background: var(--ng-green); transform: translateY(-1px); box-shadow: 0 10px 22px rgba(128,203,38,.22); }
+        .ng-submit:disabled { cursor: not-allowed; opacity: 0.72; transform: none; box-shadow: none; pointer-events: none; }
+        .ng-spinner { width: 20px; height: 20px; animation: ng-spin 0.75s linear infinite; flex-shrink: 0; }
+        @keyframes ng-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         .ng-form-note { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 14px 0 0; color: var(--ng-muted); font-size: .7rem; text-align: center; }
         .ng-form-note svg { width: 14px; height: 14px; color: var(--ng-green); }
         .ng-success { margin: 14px 0 0; padding: 10px; border-radius: 7px; color: #06712e; background: #ecfdf3; font-size: .77rem; text-align: center; }
