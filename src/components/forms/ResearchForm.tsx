@@ -102,8 +102,8 @@ export default function ResearchForm({ mode }: { mode: FormMode }) {
             <input name="industry" />
           </label>
           <label className="full">
-            Research requirement
-            <textarea required rows={5} name="brief" />
+            Research requirement <small>Optional</small>
+            <textarea rows={5} name="brief" />
           </label>
           <label>
             Estimated sample size <small>Optional</small>
@@ -133,13 +133,42 @@ export default function ResearchForm({ mode }: { mode: FormMode }) {
       <button
         className="button button--primary full"
         disabled={status === "loading"}
+        style={status === "loading" ? { pointerEvents: "none", opacity: 0.75, cursor: "not-allowed" } : undefined}
       >
-        {status === "loading"
-          ? "Submitting…"
-          : mode === "career"
-            ? "Submit application"
-            : "Request a research proposal"}{" "}
-        <ArrowIcon />
+        {status === "loading" ? (
+          <>
+            <svg
+              style={{
+                width: "18px",
+                height: "18px",
+                display: "inline-block",
+                verticalAlign: "middle",
+                marginRight: "8px",
+                animation: "spin 0.8s linear infinite",
+              }}
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="9.5"
+                strokeDasharray="40 25"
+                strokeLinecap="round"
+              />
+            </svg>
+            Submitting…
+          </>
+        ) : (
+          <>
+            {mode === "career"
+              ? "Submit application"
+              : "Request a research proposal"}{" "}
+            <ArrowIcon />
+          </>
+        )}
       </button>
     </form>
   )
